@@ -104,10 +104,10 @@ const demoTocFilename = generateTableOfContents(demoSectionTitle, demoPages.map(
 
 // Define the symbols available for example blocks in documentation.
 const componentContext = Object.fromEntries(components.map(componentName => {
-    return [ path.basename(componentName), path.resolve(__dirname, `${srcDir}/${componentName}`) ];
+    return [path.basename(componentName), path.resolve(__dirname, `${srcDir}/${componentName}`)];
 }));
 const demoContext = Object.fromEntries(demoPages.map(demoPage => {
-    return [ 'Page' + demoPage.id, path.resolve(__dirname, `${docSrcDir}/demo/Page${demoPage.id}`) ];
+    return ['Page' + demoPage.id, path.resolve(__dirname, `${docSrcDir}/demo/Page${demoPage.id}`)];
 }));
 
 
@@ -122,7 +122,7 @@ module.exports = {
                     use: {
                         loader: 'babel-loader',
                         options: {
-                            presets: [ '@babel/preset-env', '@babel/preset-react' ],
+                            presets: ['@babel/preset-env', '@babel/preset-react'],
                         },
                     },
                     resolve: {
@@ -140,7 +140,7 @@ module.exports = {
                 },
                 {
                     test: /\.css$/i,
-                    use: [ 'style-loader', 'css-loader' ],
+                    use: ['style-loader', 'css-loader'],
                 },
                 {
                     test: /\.(ogg|png|woff|woff2)$/i,
@@ -153,7 +153,7 @@ module.exports = {
             ],
         },
         resolve: {
-            extensions: [ '*.js', '*.ts', '*.tsx' ],
+            extensions: ['*.js', '*.ts', '*.tsx'],
         },
     },
     propsParser: (filePath, source, resolver, handlers) => {

@@ -42,7 +42,7 @@ function NavigationBoardWithNodeIdController({
     sandboxHistory,
 }: NavigationBoardWithNodeIdControllerProps) {
 
-    const [ nodeId, setNodeId ] = React.useState(initialNodeId);
+    const [nodeId, setNodeId] = React.useState(initialNodeId);
 
     return (
         <NavigationBoard
@@ -60,7 +60,7 @@ function NavigationBoardWithNodeIdController({
 
 function NavigationBoardWithIsPlayingController() {
 
-    const [ isPlaying, setIsPlaying ] = React.useState(false);
+    const [isPlaying, setIsPlaying] = React.useState(false);
 
     return (
         <NavigationBoard

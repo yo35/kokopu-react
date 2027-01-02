@@ -138,7 +138,7 @@ export function setSandbox(text: string) {
  */
 export function IframePortal({ children }: { children: React.ReactNode }) {
 
-    const [ iframeBody, setIframeBody ] = React.useState<HTMLElement | null>(null);
+    const [iframeBody, setIframeBody] = React.useState<HTMLElement | null>(null);
 
     const handleRef = React.useCallback((iframe: HTMLIFrameElement | null) => {
         if (!iframe) {

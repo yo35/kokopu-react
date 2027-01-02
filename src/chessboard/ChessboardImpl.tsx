@@ -477,7 +477,7 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
         if (!this.props.squareMarkers) {
             return undefined;
         }
-        return Object.entries(this.props.squareMarkers).map(([ sq, color ]) => {
+        return Object.entries(this.props.squareMarkers).map(([sq, color]) => {
             const { x, y } = this.getSquareCoordinates(sq as Square);
             return (
                 <rect
@@ -497,7 +497,7 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
         if (!this.props.textMarkers) {
             return undefined;
         }
-        return Object.entries(this.props.textMarkers).map(([ sq, marker ]) => {
+        return Object.entries(this.props.textMarkers).map(([sq, marker]) => {
             let { x, y } = this.getSquareCoordinates(sq as Square);
             x += this.props.squareSize / 2;
             y += this.props.squareSize / 2;
@@ -520,7 +520,7 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
             return undefined;
         }
         const strokeWidth = this.props.squareSize * STROKE_THICKNESS_FACTOR;
-        return Object.entries(this.props.arrowMarkers).map(([ vect, color ]) => {
+        return Object.entries(this.props.arrowMarkers).map(([vect, color]) => {
             const from = vect.substring(0, 2) as Square;
             const to = vect.substring(2, 4) as Square;
             if (from === to) {
@@ -674,8 +674,8 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
                             origin: targetSq,
                             buttons: (
                                 positionStill.variant() === 'antichess' ?
-                                    [ 'q', 'r', 'b', 'n', 'k' ] :
-                                    [ 'q', 'r', 'b', 'n' ]
+                                    ['q', 'r', 'b', 'n', 'k'] :
+                                    ['q', 'r', 'b', 'n']
                             ),
                             builder: piece => positionStill.notation(info(piece)),
                         },

@@ -34,7 +34,7 @@ import { Chessboard } from '../../../dist/lib/index';
  */
 function TestComponent({ move }: { move?: string }) {
 
-    const [ clicked, setClicked ] = React.useState(false);
+    const [clicked, setClicked] = React.useState(false);
 
     function onClick() {
         window['__kokopu_debug_sound'] = '';

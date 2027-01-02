@@ -15,7 +15,7 @@ must be passed as named arguments, as in the following example:
 ```plain
 const squareSize = 42;
 const coordinateVisible = true;
-const smallScreenLimits = [ /* whatever */ ];
+const smallScreenLimits = [/* whatever */];
 
 const { width, height } = Chessboard.size({
     squareSize: squareSize,
@@ -39,7 +39,7 @@ must be passed as named arguments, as in the following example:
 const width = 600;
 const height = 400;
 const coordinateVisible = true;
-const smallScreenLimits = [ /* whatever */ ];
+const smallScreenLimits = [/* whatever */];
 
 const squareSize = Chessboard.adaptSquareSize(width, height, {
     coordinateVisible: coordinateVisible,

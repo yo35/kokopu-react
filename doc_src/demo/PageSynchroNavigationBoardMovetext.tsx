@@ -45,7 +45,7 @@ interface PageState {
 
 
 function NavigationBoardWithMoveText({ game }: { game: Game }) {
-    const [ nodeId, setNodeId ] = React.useState('start');
+    const [nodeId, setNodeId] = React.useState('start');
     return (
         <Stack direction="row" spacing={2}>
             <NavigationBoard animated sound game={game} nodeId={nodeId} onNodeIdChanged={setNodeId} />

@@ -14,7 +14,7 @@ module.exports = {
         rules: [
             {
                 test: /\.css$/i,
-                use: [ 'style-loader', 'css-loader' ],
+                use: ['style-loader', 'css-loader'],
                 // ... or any other configuration that loads the matching files as global CSS.
             },
             {

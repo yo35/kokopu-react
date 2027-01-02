@@ -1,5 +1,5 @@
 function NavigationBoardWithMoveText({ game }: { game: kokopu.Game }) {
-    const [ nodeId, setNodeId ] = React.useState('start');
+    const [nodeId, setNodeId] = React.useState('start');
     return (
         <div>
             <NavigationBoard animated sound game={game} nodeId={nodeId} onNodeIdChanged={setNodeId} />

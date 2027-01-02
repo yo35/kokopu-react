@@ -103,7 +103,7 @@ export default class Page extends React.Component<object, PageState> {
     private renderCode() {
 
         const limits = this.state.limits.map(limit => {
-            const limitAttributes = [ `width: ${limit.width}` ];
+            const limitAttributes = [`width: ${limit.width}`];
             if ('squareSize' in limit) {
                 limitAttributes.push(`squareSize: ${limit.squareSize}`);
             }

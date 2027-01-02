@@ -327,7 +327,7 @@ export class MovetextImpl extends React.Component<MovetextImplProps> {
 
         // Class
         const nodeId = node.id();
-        const moveClassNames = [ 'kokopu-move' ];
+        const moveClassNames = ['kokopu-move'];
         let onClick: (() => void) | undefined = undefined;
         if (this.props.selection && this.props.selection === nodeId) {
             moveClassNames.push('kokopu-selectedMove');

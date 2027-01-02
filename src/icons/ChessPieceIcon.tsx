@@ -96,7 +96,7 @@ function sanitizeChessPieceIconType(
         });
     }
     else if (isChessPieceIconType(type)) {
-        return [ type ];
+        return [type];
     }
     else {
         throw exceptionBuilder();

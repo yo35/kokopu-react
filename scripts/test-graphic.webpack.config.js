@@ -42,7 +42,7 @@ items.forEach(item => {
 // Define the outputs.
 const plugins = items.map(item => new HtmlWebpackPlugin({
     title: 'Test ' + item,
-    chunks: [ item ],
+    chunks: [item],
     filename: item + '/index.html',
 }));
 plugins.push(new CopyWebpackPlugin({
@@ -82,7 +82,7 @@ module.exports = {
             },
             {
                 test: /\.css$/i,
-                use: [ 'style-loader', 'css-loader' ],
+                use: ['style-loader', 'css-loader'],
             },
             {
                 test: /\.(ogg|png|woff|woff2)$/i,
@@ -95,6 +95,6 @@ module.exports = {
         ],
     },
     resolve: {
-        extensions: [ '.js', '.ts', '.tsx' ],
+        extensions: ['.js', '.ts', '.tsx'],
     },
 };

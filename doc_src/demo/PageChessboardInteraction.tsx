@@ -253,8 +253,8 @@ export default class Page extends React.Component<object, PageState> {
         if (this.state.interactionMode !== 'editTextMarkers') {
             return undefined;
         }
-        const availableSymbols = [ 'plus', 'times', 'dot', 'circle' ]
-            .concat([ ...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789' ]);
+        const availableSymbols = ['plus', 'times', 'dot', 'circle']
+            .concat([...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789']);
         return (
             <Select
                 variant="standard"

@@ -224,9 +224,9 @@ export function flattenSquareMarkers(markers: SquareMarkerSet): string {
         throw new IllegalArgument('flattenSquareMarkers()', 'markers');
     }
     return Object.entries(markers)
-        .filter(([ sq, color ]) => isSquare(sq) && isAnnotationColor(color))
+        .filter(([sq, color]) => isSquare(sq) && isAnnotationColor(color))
         .sort((a, b) => a[0].localeCompare(b[0]))
-        .map(([ sq, color ]) => color.toUpperCase() + sq)
+        .map(([sq, color]) => color.toUpperCase() + sq)
         .join(',');
 }
 
@@ -242,11 +242,11 @@ export function flattenTextMarkers(markers: TextMarkerSet): string {
         throw new IllegalArgument('flattenTextMarkers()', 'markers');
     }
     return Object.entries(markers)
-        .filter(([ sq, desc ]) => {
+        .filter(([sq, desc]) => {
             return isSquare(sq) && desc && isAnnotationColor(desc.color) && isAnnotationSymbol(desc.symbol);
         })
         .sort((a, b) => a[0].localeCompare(b[0]))
-        .map(([ sq, desc ]) => {
+        .map(([sq, desc]) => {
             return desc.color.toUpperCase() + (desc.symbol.length === 1 ? desc.symbol : `(${desc.symbol})`) + sq;
         })
         .join(',');
@@ -264,9 +264,9 @@ export function flattenArrowMarkers(markers: ArrowMarkerSet): string {
         throw new IllegalArgument('flattenArrowMarkers()', 'markers');
     }
     return Object.entries(markers)
-        .filter(([ vect, color ]) => isSquareCouple(vect) && isAnnotationColor(color))
+        .filter(([vect, color]) => isSquareCouple(vect) && isAnnotationColor(color))
         .sort((a, b) => a[0].localeCompare(b[0]))
-        .map(([ vect, color ]) => color.toUpperCase() + vect)
+        .map(([vect, color]) => color.toUpperCase() + vect)
         .join(',');
 }
 

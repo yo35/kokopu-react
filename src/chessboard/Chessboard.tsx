@@ -657,7 +657,7 @@ function parseMarkers<K extends string, V>(
     }
     else if (typeof markers === 'object') {
         const result: Partial<Record<K, V>> = {};
-        Object.entries(markers).forEach(([ key, value ]) => {
+        Object.entries(markers).forEach(([key, value]) => {
             if (isValidKey(key) && isValidValue(value)) {
                 result[key] = value;
             }

@@ -64,11 +64,11 @@ describe('Chessboard.size()', () => {
     itInvalidArgument('Attribute not an object', () => Chessboard.size('not-an-object'));
     itInvalidArgument('Square size not an integer', () => Chessboard.size({ squareSize: 'not-an-integer' }));
     itInvalidArgument('Small-screen limits not an array', () => Chessboard.size({ smallScreenLimits: 'not-an-array' }));
-    itInvalidArgument('Small-screen limit undefined', () => Chessboard.size({ smallScreenLimits: [ undefined ] }));
-    itInvalidArgument('Small-screen limit null', () => Chessboard.size({ smallScreenLimits: [ null ] }));
+    itInvalidArgument('Small-screen limit undefined', () => Chessboard.size({ smallScreenLimits: [undefined] }));
+    itInvalidArgument('Small-screen limit null', () => Chessboard.size({ smallScreenLimits: [null] }));
     itInvalidArgument(
         'Small-screen limit not-an-object',
-        () => Chessboard.size({ smallScreenLimits: [ 'not-an-object' ] }),
+        () => Chessboard.size({ smallScreenLimits: ['not-an-object'] }),
     );
 });
 
@@ -95,7 +95,7 @@ describe('NavigationBoard.size()', () => {
         turnVisible: false,
         playButtonVisible: true,
         flipButtonVisible: false,
-        additionalButtons: [ 'button', 'button', 'spacer', 'spacer', 'button' ],
+        additionalButtons: ['button', 'button', 'spacer', 'spacer', 'button'],
     });
 
     itInvalidArgument('Attribute not an object', () => NavigationBoard.size('not-an-object'));
@@ -106,7 +106,7 @@ describe('NavigationBoard.size()', () => {
     );
     itInvalidArgument(
         'Additional buttons with invalid items',
-        () => NavigationBoard.size({ additionalButtons: [ 'not-a-button-nor-a-spacer' ] }),
+        () => NavigationBoard.size({ additionalButtons: ['not-a-button-nor-a-spacer'] }),
     );
 });
 

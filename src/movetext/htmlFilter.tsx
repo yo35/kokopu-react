@@ -29,7 +29,7 @@ import * as htmlparser2 from 'htmlparser2';
 /**
  * Those tags cannot have any children.
  */
-const NO_CHILDREN_TAGS = new Set([ 'br', 'hr', 'img' ]);
+const NO_CHILDREN_TAGS = new Set(['br', 'hr', 'img']);
 
 
 /**
@@ -46,6 +46,7 @@ type ChildNode = ReturnType<typeof htmlparser2.parseDocument>['children'][0];
 export function htmlFilter(type: 'header' | 'comment'): (text: string) => React.ReactNode {
 
     let allowedTags = [
+        /* eslint-disable @stylistic/list-style */
         'span', // general purpose
         'a', // links
         'b', 'strong', 'i', 'em', // bold, italic
@@ -55,14 +56,16 @@ export function htmlFilter(type: 'header' | 'comment'): (text: string) => React.
         'q', 'cite', // quotation and title of a work
         'mark', // highlighted text
         'small', // smaller text
+        /* eslint-enable */
     ];
     const allowedAttributes: Record<string, string[]> = {
-        '*': [ 'class', 'id', 'title' ],
-        'a': [ 'href', 'target' ],
+        '*': ['class', 'id', 'title'],
+        'a': ['href', 'target'],
     };
 
     if (type === 'comment') {
         allowedTags = allowedTags.concat([
+            /* eslint-disable @stylistic/list-style */
             'div', // general purpose
             'h1', 'h2', 'h3', 'h4', 'h5', 'h6', // headings
             'p', 'br', // paragraph and line break
@@ -70,9 +73,10 @@ export function htmlFilter(type: 'header' | 'comment'): (text: string) => React.
             'img', // image
             'pre', // preformatted text
             'ul', 'ol', 'li', // lists
+            /* eslint-enable */
         ]);
         Object.assign(allowedAttributes, {
-            img: [ 'alt', 'src', 'height', 'width' ],
+            img: ['alt', 'src', 'height', 'width'],
         });
     }
 
@@ -102,7 +106,7 @@ class HtmlSanitizer {
     constructor({ allowedTags, allowedAttributes }: HtmlSanitizerProps) {
         this.#allowedTags = allowedTags ? new Set(allowedTags) : new Set();
         this.#allowedAttributes = allowedAttributes ?
-            new Map(Object.entries(allowedAttributes).map(([ k, v ]) => [ k, new Set(v) ])) :
+            new Map(Object.entries(allowedAttributes).map(([k, v]) => [k, new Set(v)])) :
             new Map();
     }
 
@@ -164,7 +168,7 @@ class HtmlSanitizer {
 
     private filterAttributes(nodeName: string, attributes: Record<string, string>) {
         const result: Record<string, string> = {};
-        for (const [ attribute, value ] of Object.entries(attributes)) {
+        for (const [attribute, value] of Object.entries(attributes)) {
             if (this.isAttributeAllowed(nodeName, attribute)) {
                 result[attribute === 'class' ? 'className' : attribute] = value;
             }
