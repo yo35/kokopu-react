@@ -22,7 +22,14 @@
  * -------------------------------------------------------------------------- */
 
 
-const { describeWithBrowser, itCustom, itChecksScreenshots, takeScreenshot, compareScreenshot, setWindowWidth } = require('./common/graphic');
+const {
+    describeWithBrowser,
+    itCustom,
+    itChecksScreenshots,
+    takeScreenshot,
+    compareScreenshot,
+    setWindowWidth,
+} = require('./common/graphic');
 
 
 describeWithBrowser('Chessboard on small-screens', browserContext => {
@@ -60,11 +67,17 @@ describeWithBrowser('Chessboard on small-screens with top/bottom components', br
     ]);
 
     function itCheckScreenshotWithReducedWidth(itemIndex, label) {
-        itCustom(browserContext, '09_chessboard_small_screens/top_bottom_components', itemIndex, label, async element => {
-            await setWindowWidth(browserContext, 700);
-            await takeScreenshot(browserContext, label, element);
-            await compareScreenshot(browserContext, label);
-        });
+        itCustom(
+            browserContext,
+            '09_chessboard_small_screens/top_bottom_components',
+            itemIndex,
+            label,
+            async element => {
+                await setWindowWidth(browserContext, 700);
+                await takeScreenshot(browserContext, label, element);
+                await compareScreenshot(browserContext, label);
+            },
+        );
     }
 
     itCheckScreenshotWithReducedWidth(0, 'reduced top component');

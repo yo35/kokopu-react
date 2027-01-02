@@ -34,7 +34,11 @@ const limits2 = [
     { width: 750, squareSize: 27, turnVisible: false },
 ];
 
-function AuxilliaryComponent({ squareSize, coordinateVisible, turnVisible }: Pick<ChessboardProps, 'squareSize' | 'coordinateVisible' | 'turnVisible'>) {
+function AuxilliaryComponent({
+    squareSize,
+    coordinateVisible,
+    turnVisible,
+}: Pick<ChessboardProps, 'squareSize' | 'coordinateVisible' | 'turnVisible'>) {
     return (
         <>
             <div>{`Square size: ${squareSize}`}</div>

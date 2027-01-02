@@ -37,7 +37,10 @@ import './fonts.css';
  * @param pieceSymbols - See {@link moveFormatter}.
  * @param notation - SAN notation.
  */
-export function formatMove(pieceSymbols: 'native' | 'localized' | 'figurines' | PieceSymbolMapping, notation: string): React.ReactNode {
+export function formatMove(
+    pieceSymbols: 'native' | 'localized' | 'figurines' | PieceSymbolMapping,
+    notation: string,
+): React.ReactNode {
     const formatter = moveFormatter(pieceSymbols);
     return formatter(notation);
 }
@@ -52,7 +55,9 @@ export function formatMove(pieceSymbols: 'native' | 'localized' | 'figurines' | 
  *                       - `'figurines'`: use a figurine font.
  *                       - {@link PieceSymbolMapping}: use the given custom set of chess piece symbols.
  */
-export function moveFormatter(pieceSymbols: 'native' | 'localized' | 'figurines' | PieceSymbolMapping): (notation: string) => React.ReactNode {
+export function moveFormatter(
+    pieceSymbols: 'native' | 'localized' | 'figurines' | PieceSymbolMapping,
+): (notation: string) => React.ReactNode {
     if (pieceSymbols === 'native') {
         return notation => notation;
     }
@@ -81,8 +86,8 @@ function pieceMappingNotation(mapping: PieceSymbolMapping, text: string) {
 
 
 /**
- * Decompose the given string into piece symbol characters and sections of non piece symbol characters, and transform the piece symbols into
- * React objects represented with the given chess font.
+ * Decompose the given string into piece symbol characters and sections of non piece symbol characters,
+ * and transform the piece symbols into React objects represented with the given chess font.
  */
 function figurineNotation(fontName: string, text: string): React.ReactNode {
     const result: React.ReactNode[] = [];
@@ -90,7 +95,8 @@ function figurineNotation(fontName: string, text: string): React.ReactNode {
     let pieceSymbolIndex = 0;
     for (let pos = 0; pos < text.length; ++pos) {
         const currentChar = text.charAt(pos);
-        if (currentChar === 'K' || currentChar === 'Q' || currentChar === 'R' || currentChar === 'B' || currentChar === 'N' || currentChar === 'P') {
+        if (currentChar === 'K' || currentChar === 'Q' || currentChar === 'R' || currentChar === 'B' ||
+            currentChar === 'N' || currentChar === 'P') {
             if (pos > beginOfText) {
                 result.push(text.substring(beginOfText, pos));
             }

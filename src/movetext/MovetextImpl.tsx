@@ -31,7 +31,13 @@ import { fillPlaceholder } from '../util';
 
 import { StaticBoardGraphicProps } from '../chessboard/BoardProperties';
 import { Chessboard } from '../chessboard/Chessboard';
-import { NavigationField, firstNodeId, previousNodeId, nextNodeId, lastNodeId } from '../navigationboard/NavigationField';
+import {
+    NavigationField,
+    firstNodeId,
+    previousNodeId,
+    nextNodeId,
+    lastNodeId,
+} from '../navigationboard/NavigationField';
 import { htmlFilter } from './htmlFilter';
 
 import './Movetext.css';
@@ -51,7 +57,10 @@ interface MovetextImplProps {
     selection?: string,
     interactionMode?: 'selectMove',
 
-    onMoveSelected?: (nodeId: string | undefined, evtOrigin: 'key-first' | 'key-previous' | 'key-next' | 'key-last' | 'key-exit' | 'click') => void,
+    onMoveSelected?: (
+        nodeId: string | undefined,
+        evtOrigin: 'key-first' | 'key-previous' | 'key-next' | 'key-last' | 'key-exit' | 'click',
+    ) => void,
 }
 
 
@@ -86,7 +95,9 @@ export class MovetextImpl extends React.Component<MovetextImplProps> {
         headers.push(this.renderEventRoundHeaders(filter));
         headers.push(this.renderDateSiteHeaders(filter));
         headers.push(this.renderAnnotatorHeader(filter));
-        return headers.some(element => element !== undefined) ? <div className="kokopu-headers">{headers}</div> : undefined;
+        return headers.some(element => element !== undefined) ?
+            <div className="kokopu-headers">{headers}</div> :
+            undefined;
     }
 
     /**
@@ -100,16 +111,27 @@ export class MovetextImpl extends React.Component<MovetextImplProps> {
         const title = this.props.game.playerTitle(color);
         const rating = this.props.game.playerElo(color);
 
-        const classNames = [ 'kokopu-headerGroup-player', color === 'w' ? 'kokopu-headerGroup-whitePlayer' : 'kokopu-headerGroup-blackPlayer' ];
+        const classNames = [
+            'kokopu-headerGroup-player',
+            color === 'w' ? 'kokopu-headerGroup-whitePlayer' : 'kokopu-headerGroup-blackPlayer',
+        ];
         const colorTag = <span className="kokopu-colorTag"></span>;
         const playerNameElement = <span className="kokopu-header-playerName">{filter(playerName)}</span>;
-        const titleElement = title === undefined ? undefined : <span className="kokopu-header-playerTitle">{filter(title)}</span>;
-        const ratingElement = rating === undefined ? undefined : <span className="kokopu-header-playerRating">{rating}</span>;
+        const titleElement = title === undefined ?
+            undefined :
+            <span className="kokopu-header-playerTitle">{filter(title)}</span>;
+        const ratingElement = rating === undefined ?
+            undefined :
+            <span className="kokopu-header-playerRating">{rating}</span>;
         const separator = title === undefined || rating === undefined ? undefined : '\u00a0'; // \u00a0 == &nbsp;
         const titleRatingGroup = title === undefined && rating === undefined ?
             undefined :
             <span className="kokopu-headerGroup-titleRating">{titleElement}{separator}{ratingElement}</span>;
-        return <div className={classNames.join(' ')} key={'player-' + color}>{colorTag}{playerNameElement}{titleRatingGroup}</div>;
+        return (
+            <div className={classNames.join(' ')} key={'player-' + color}>
+                {colorTag}{playerNameElement}{titleRatingGroup}
+            </div>
+        );
     }
 
     /**
@@ -121,7 +143,9 @@ export class MovetextImpl extends React.Component<MovetextImplProps> {
             return undefined;
         }
         const fullRound = this.props.game.fullRound();
-        const roundElement = fullRound === undefined ? undefined : <span className="kokopu-header-round">{fullRound}</span>;
+        const roundElement = fullRound === undefined ?
+            undefined :
+            <span className="kokopu-header-round">{fullRound}</span>;
         const evtElement = <span className="kokopu-header-event">{filter(evt)}</span>;
         return <div className="kokopu-headerGroup-eventRound" key="event-round">{evtElement}{roundElement}</div>;
     }
@@ -135,9 +159,15 @@ export class MovetextImpl extends React.Component<MovetextImplProps> {
         if (date === undefined && site === undefined) {
             return undefined;
         }
-        const dateElement = date === undefined ? undefined : <span className="kokopu-header-date">{capitalizeFirstWord(date)}</span>;
-        const siteElement = site === undefined ? undefined : <span className="kokopu-header-site">{filter(site)}</span>;
-        const separator = date === undefined || site === undefined ? undefined : '\u00a0\u2013\u00a0'; // \u00a0 == &nbsp;   \u2013 == &ndash;
+        const dateElement = date === undefined ?
+            undefined :
+            <span className="kokopu-header-date">{capitalizeFirstWord(date)}</span>;
+        const siteElement = site === undefined ?
+            undefined :
+            <span className="kokopu-header-site">{filter(site)}</span>;
+        const separator = date === undefined || site === undefined ?
+            undefined :
+            '\u00a0\u2013\u00a0'; // \u00a0 == &nbsp;   \u2013 == &ndash;
         return <div className="kokopu-headerGroup-dateSite" key="date-site">{dateElement}{separator}{siteElement}</div>;
     }
 
@@ -149,7 +179,11 @@ export class MovetextImpl extends React.Component<MovetextImplProps> {
         if (annotator === undefined) {
             return undefined;
         }
-        return <div className="kokopu-header-annotator" key="annotator">{filter(fillPlaceholder(i18n.ANNOTATED_BY, annotator))}</div>;
+        return (
+            <div className="kokopu-header-annotator" key="annotator">
+                {filter(fillPlaceholder(i18n.ANNOTATED_BY, annotator))}
+            </div>
+        );
     }
 
     private renderNavigationField() {
@@ -176,7 +210,12 @@ export class MovetextImpl extends React.Component<MovetextImplProps> {
     /**
      * Render the given variation and its sub-variations, recursively.
      */
-    private renderVariation(filter: (text: string) => React.ReactNode, variation: Variation, isMainVariation: boolean, gameResult?: GameResult) {
+    private renderVariation(
+        filter: (text: string) => React.ReactNode,
+        variation: Variation,
+        isMainVariation: boolean,
+        gameResult?: GameResult,
+    ) {
 
         const moveGroups: React.ReactNode[] = []; // ... and also long comments and long sub-variations
         let currentMoveGroupElements: React.ReactNode[] = [];
@@ -186,7 +225,9 @@ export class MovetextImpl extends React.Component<MovetextImplProps> {
             if (!variation.isLongVariation() || currentMoveGroupElements.length === 0) {
                 return;
             }
-            moveGroups.push(<div className="kokopu-moveGroup" key={'group-' + moveGroups.length}>{currentMoveGroupElements}</div>);
+            moveGroups.push(
+                <div className="kokopu-moveGroup" key={'group-' + moveGroups.length}>{currentMoveGroupElements}</div>,
+            );
             currentMoveGroupElements = [];
         }
 
@@ -244,7 +285,9 @@ export class MovetextImpl extends React.Component<MovetextImplProps> {
 
         // Append the game result at the end of the main variation.
         if (isMainVariation && gameResult !== '*') {
-            currentMoveGroupElements.push(<span className="kokopu-gameResult" key="game-result">{formatResult(gameResult!)}</span>);
+            currentMoveGroupElements.push(
+                <span className="kokopu-gameResult" key="game-result">{formatResult(gameResult!)}</span>,
+            );
         }
 
         // Close the last move group, and return the result.
@@ -330,7 +373,9 @@ export class MovetextImpl extends React.Component<MovetextImplProps> {
                             smallScreenLimits={this.props.diagramOptions.smallScreenLimits}
                         />
                     );
-                    segmentElements.push(<div className="kokopu-diagram" key={'diagram-' + (diagramIndex++)}>{diagram}</div>);
+                    segmentElements.push(
+                        <div className="kokopu-diagram" key={'diagram-' + (diagramIndex++)}>{diagram}</div>,
+                    );
                 }
                 isFirstTextSegment = false;
                 textSegment = textSegment.trim();
@@ -344,7 +389,9 @@ export class MovetextImpl extends React.Component<MovetextImplProps> {
             content = filter(comment);
         }
         const key = node.id() + '-comment';
-        return node.isLongComment() ? <div className="kokopu-comment" key={key}>{content}</div> : <span className="kokopu-comment" key={key}>{content}</span>;
+        return node.isLongComment() ?
+            <div className="kokopu-comment" key={key}>{content}</div> :
+            <span className="kokopu-comment" key={key}>{content}</span>;
     }
 
     private extractComment(node: GameNode | Variation) {
@@ -362,7 +409,10 @@ export class MovetextImpl extends React.Component<MovetextImplProps> {
         return comment ? comment : undefined;
     }
 
-    private handleNavigationPressed(transition: (game: Game, nodeId: string) => string | undefined, evtOrigin: 'key-first' | 'key-previous' | 'key-next' | 'key-last') {
+    private handleNavigationPressed(
+        transition: (game: Game, nodeId: string) => string | undefined,
+        evtOrigin: 'key-first' | 'key-previous' | 'key-next' | 'key-last',
+    ) {
         if (this.props.selection) {
             this.fireMoveSelected(transition(this.props.game, this.props.selection), evtOrigin);
         }
@@ -374,7 +424,10 @@ export class MovetextImpl extends React.Component<MovetextImplProps> {
         }
     }
 
-    private fireMoveSelected(nodeId: string | undefined, evtOrigin: 'key-first' | 'key-previous' | 'key-next' | 'key-last' | 'key-exit') {
+    private fireMoveSelected(
+        nodeId: string | undefined,
+        evtOrigin: 'key-first' | 'key-previous' | 'key-next' | 'key-last' | 'key-exit',
+    ) {
         if ((nodeId || evtOrigin === 'key-exit') && this.props.onMoveSelected) {
             this.props.onMoveSelected(nodeId, evtOrigin);
         }

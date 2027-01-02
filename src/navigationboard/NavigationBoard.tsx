@@ -33,8 +33,22 @@ import { sanitizeBoolean, sanitizeOptional, sanitizeString, sanitizePartialObjec
 import { DynamicBoardGraphicProps, defaultDynamicBoardProps } from '../chessboard/BoardProperties';
 import { Chessboard } from '../chessboard/Chessboard';
 import { parseGame } from '../errorbox/parsing';
-import { NavigationField, firstNodeId, previousNodeId, nextNodeId, lastNodeId } from '../navigationboard/NavigationField';
-import { GO_FIRST_ICON_PATH, GO_PREVIOUS_ICON_PATH, GO_NEXT_ICON_PATH, GO_LAST_ICON_PATH, PLAY_ICON_PATH, STOP_ICON_PATH, FLIP_ICON_PATH } from './iconPaths';
+import {
+    NavigationField,
+    firstNodeId,
+    previousNodeId,
+    nextNodeId,
+    lastNodeId,
+} from '../navigationboard/NavigationField';
+import {
+    GO_FIRST_ICON_PATH,
+    GO_PREVIOUS_ICON_PATH,
+    GO_NEXT_ICON_PATH,
+    GO_LAST_ICON_PATH,
+    PLAY_ICON_PATH,
+    STOP_ICON_PATH,
+    FLIP_ICON_PATH,
+} from './iconPaths';
 import { NavigationBar, NavigationBarScheme, isNavigationBar, isNavigationBarScheme } from './NavigationButton';
 import { NavigationToolbar, navigationToolbarSize } from './NavigationToolbar';
 
@@ -45,21 +59,25 @@ const INTER_MOVE_DURATION = 1000;
 export interface NavigationBoardProps extends DynamicBoardGraphicProps {
 
     /**
-     * Displayed game. Can be a [kokopu.Game](https://kokopu.yo35.org/docs/current/classes/Game.html) object,
+     * Displayed game. Can be a
+     * [kokopu.Game](https://kokopu.yo35.org/docs/current/classes/Game.html) object,
      * a [kokopu.Database](https://kokopu.yo35.org/docs/current/classes/Database.html) object,
      * or a [PGN string](https://en.wikipedia.org/wiki/Portable_Game_Notation).
      */
     game: Game | Database | string,
 
     /**
-     * Index of the game to display (only if attribute `game` is a [kokopu.Database](https://kokopu.yo35.org/docs/current/classes/Database.html)
-     * or a [PGN string](https://en.wikipedia.org/wiki/Portable_Game_Notation)): `0` for the first game of the database/PGN, `1` for the second one, etc.
+     * Index of the game to display (only if attribute `game` is a
+     * [kokopu.Database](https://kokopu.yo35.org/docs/current/classes/Database.html)
+     * or a [PGN string](https://en.wikipedia.org/wiki/Portable_Game_Notation)):
+     * `0` for the first game of the database/PGN, `1` for the second one, etc.
      * If omitted, the first game of the database/PGN is displayed.
      */
     gameIndex: number,
 
     /**
-     * ID of the move initially selected (or `'start'`/`'end'` for the beginning/end of the main variation) when the component is uncontrolled.
+     * ID of the move initially selected (or `'start'`/`'end'` for the beginning/end of the main variation)
+     * when the component is uncontrolled.
      * Use [kokopu.Node#id](https://kokopu.yo35.org/docs/current/classes/Node.html#id) to get the ID of a game move.
      * Ignored if the `nodeId` attribute is provided.
      */
@@ -75,7 +93,8 @@ export interface NavigationBoardProps extends DynamicBoardGraphicProps {
     /**
      * Callback invoked in controlled-component mode, when the user changes the selected move.
      *
-     * @param nodeId - ID of the selected move (as returned by [kokopu.Node#id](https://kokopu.yo35.org/docs/current/classes/Node.html#id)),
+     * @param nodeId - ID of the selected move (as returned by
+     *                 [kokopu.Node#id](https://kokopu.yo35.org/docs/current/classes/Node.html#id)),
      *                 or `'start'` for the beginning of the main variation.
      */
     onNodeIdChanged?: (nodeId: string) => void,
@@ -88,7 +107,8 @@ export interface NavigationBoardProps extends DynamicBoardGraphicProps {
 
     /**
      * Whether auto-play is enabled or not.
-     * If provided (i.e. if the is-playing state is controlled), the attribute `onIsPlayingChanged` must be provided as well.
+     * If provided (i.e. if the is-playing state is controlled), the attribute `onIsPlayingChanged`
+     * must be provided as well.
      */
     isPlaying?: boolean,
 
@@ -100,7 +120,8 @@ export interface NavigationBoardProps extends DynamicBoardGraphicProps {
     onIsPlayingChanged?: (isPlaying: boolean) => void,
 
     /**
-     * Whether the board is initially flipped (i.e. seen from Black's point of view) or not, when the flip state is uncontrolled.
+     * Whether the board is initially flipped (i.e. seen from Black's point of view) or not,
+     * when the flip state is uncontrolled.
      * Ignored if the `flipped` attribute is provided.
      */
     initialFlipped: boolean,
@@ -269,23 +290,55 @@ export class NavigationBoard extends React.Component<NavigationBoardProps, Navig
         const currentNodeId = node.id();
         const hasPrevious = currentNodeId !== 'start';
         const hasNext = (node instanceof Variation ? node.first() : node.next()) !== undefined;
-        buttons.push({ iconPath: GO_FIRST_ICON_PATH, tooltip: i18n.TOOLTIP_GO_FIRST, enabled: hasPrevious, onClick: () => this.handleNavClicked(firstNodeId(game, currentNodeId)) });
-        buttons.push({ iconPath: GO_PREVIOUS_ICON_PATH, tooltip: i18n.TOOLTIP_GO_PREVIOUS, enabled: hasPrevious, onClick: () => this.handleNavClicked(previousNodeId(game, currentNodeId)) });
+        buttons.push({
+            iconPath: GO_FIRST_ICON_PATH,
+            tooltip: i18n.TOOLTIP_GO_FIRST,
+            enabled: hasPrevious,
+            onClick: () => this.handleNavClicked(firstNodeId(game, currentNodeId)),
+        });
+        buttons.push({
+            iconPath: GO_PREVIOUS_ICON_PATH,
+            tooltip: i18n.TOOLTIP_GO_PREVIOUS,
+            enabled: hasPrevious,
+            onClick: () => this.handleNavClicked(previousNodeId(game, currentNodeId)),
+        });
         if (sanitizeBoolean(this.props.playButtonVisible)) {
-            buttons.push({ iconPath: isPlaying ? STOP_ICON_PATH : PLAY_ICON_PATH, tooltip: i18n.TOOLTIP_PLAY_STOP, enabled: hasNext, onClick: () => this.handlePlayStopClicked(!isPlaying) });
+            buttons.push({
+                iconPath: isPlaying ? STOP_ICON_PATH : PLAY_ICON_PATH,
+                tooltip: i18n.TOOLTIP_PLAY_STOP,
+                enabled: hasNext,
+                onClick: () => this.handlePlayStopClicked(!isPlaying),
+            });
         }
-        buttons.push({ iconPath: GO_NEXT_ICON_PATH, tooltip: i18n.TOOLTIP_GO_NEXT, enabled: hasNext, onClick: () => this.handleNavClicked(nextNodeId(game, currentNodeId)) });
-        buttons.push({ iconPath: GO_LAST_ICON_PATH, tooltip: i18n.TOOLTIP_GO_LAST, enabled: hasNext, onClick: () => this.handleNavClicked(lastNodeId(game, currentNodeId)) });
+        buttons.push({
+            iconPath: GO_NEXT_ICON_PATH,
+            tooltip: i18n.TOOLTIP_GO_NEXT,
+            enabled: hasNext,
+            onClick: () => this.handleNavClicked(nextNodeId(game, currentNodeId)),
+        });
+        buttons.push({
+            iconPath: GO_LAST_ICON_PATH,
+            tooltip: i18n.TOOLTIP_GO_LAST,
+            enabled: hasNext,
+            onClick: () => this.handleNavClicked(lastNodeId(game, currentNodeId)),
+        });
         buttons.push('spacer');
         if (sanitizeBoolean(this.props.flipButtonVisible)) {
-            buttons.push({ iconPath: FLIP_ICON_PATH, tooltip: i18n.TOOLTIP_FLIP, onClick: () => this.handleFlipButtonClicked() });
+            buttons.push({
+                iconPath: FLIP_ICON_PATH,
+                tooltip: i18n.TOOLTIP_FLIP,
+                onClick: () => this.handleFlipButtonClicked(),
+            });
         }
         buttons.push('spacer');
 
         // Schedule the next transition if auto-play is enabled.
         if (isPlaying) {
             if (hasNext) {
-                this.timeoutId = window.setTimeout(() => this.handleNavClicked(nextNodeId(game, currentNodeId), false), INTER_MOVE_DURATION);
+                this.timeoutId = window.setTimeout(
+                    () => this.handleNavClicked(nextNodeId(game, currentNodeId), false),
+                    INTER_MOVE_DURATION,
+                );
             }
             else {
                 // ... or stop the auto-play if at the end of the game.
@@ -366,8 +419,16 @@ export class NavigationBoard extends React.Component<NavigationBoardProps, Navig
      * Return the size of the {@link NavigationBoard}, assuming it is built with the given attributes.
      */
     static size(attr?: NavigationBoardSizeAttr): { width: number, height: number } {
-        const { squareSize, coordinateVisible, turnVisible, smallScreenLimits, playButtonVisible, flipButtonVisible, additionalButtons } =
-            sanitizePartialObject(attr, () => new IllegalArgument('NavigationBoard.size()', 'attr'));
+
+        const {
+            squareSize,
+            coordinateVisible,
+            turnVisible,
+            smallScreenLimits,
+            playButtonVisible,
+            flipButtonVisible,
+            additionalButtons,
+        } = sanitizePartialObject(attr, () => new IllegalArgument('NavigationBoard.size()', 'attr'));
 
         // Sanitization
         const actualPlayButtonVisible = sanitizeOptional(playButtonVisible, sanitizeBoolean);
@@ -387,12 +448,19 @@ export class NavigationBoard extends React.Component<NavigationBoardProps, Navig
     }
 
     /**
-     * Return the maximum square size that would allow the {@link NavigationBoard} to fit in a rectangle of size `width x height`.
+     * Return the maximum square size that would allow the {@link NavigationBoard} to fit in a rectangle
+     * of size `width x height`.
      */
     static adaptSquareSize(width: number, height: number, attr?: NavigationBoardAdaptSquareSizeAttr): number {
 
-        const { coordinateVisible, turnVisible, smallScreenLimits, playButtonVisible, flipButtonVisible, additionalButtons } =
-            sanitizePartialObject(attr, () => new IllegalArgument('NavigationBoard.adaptSquareSize()', 'attr'));
+        const {
+            coordinateVisible,
+            turnVisible,
+            smallScreenLimits,
+            playButtonVisible,
+            flipButtonVisible,
+            additionalButtons,
+        } = sanitizePartialObject(attr, () => new IllegalArgument('NavigationBoard.adaptSquareSize()', 'attr'));
 
         // Sanitization
         const actualPlayButtonVisible = sanitizeOptional(playButtonVisible, sanitizeBoolean);
@@ -413,8 +481,11 @@ export class NavigationBoard extends React.Component<NavigationBoardProps, Navig
 }
 
 
-function computeBarScheme(playButtonVisible: boolean | undefined, flipButtonVisible: boolean | undefined,
-    additionalButtons: NavigationBarScheme | undefined): NavigationBarScheme {
+function computeBarScheme(
+    playButtonVisible: boolean | undefined,
+    flipButtonVisible: boolean | undefined,
+    additionalButtons: NavigationBarScheme | undefined,
+): NavigationBarScheme {
 
     // WARNING: the logic here must be the same as the one in `renderToolbar()`.
     const buttons: NavigationBarScheme = [];

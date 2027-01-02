@@ -28,10 +28,12 @@
 export type NavigationButton = {
 
     /**
-     * Button icon, defined as a SVG path (see https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/d#path_commands for more details
-     * on how to define a SVG path).
+     * Button icon, defined as a SVG path
+     * (see https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/d#path_commands
+     * for more details on how to define a SVG path).
      *
-     * The path is rendered within 32 x 32 viewbox (defined as `viewbox="0 0 32 32"`). It must be be a closed path, and must fit within the viewbox incircle.
+     * The path is rendered within 32 x 32 viewbox (defined as `viewbox="0 0 32 32"`).
+     * It must be be a closed path, and must fit within the viewbox incircle.
      */
     iconPath: string,
 
@@ -53,13 +55,15 @@ export type NavigationButton = {
 
 
 /**
- * List of additional buttons to be added to the toolbar of {@link NavigationBoard}, together with optional spacers in-between.
+ * List of additional buttons to be added to the toolbar of {@link NavigationBoard},
+ * together with optional spacers in-between.
  */
 export type NavigationBar = (NavigationButton | 'spacer')[];
 
 
 /**
- * Scheme of additional button list to be added to the toolbar of {@link NavigationBoard}, together with optional spacers in-between.
+ * Scheme of additional button list to be added to the toolbar of {@link NavigationBoard},
+ * together with optional spacers in-between.
  */
 export type NavigationBarScheme = ('button' | 'spacer')[];
 
@@ -71,10 +75,11 @@ export function isNavigationButton(button: unknown): button is NavigationButton 
     if (typeof button !== 'object' || button === null) {
         return false;
     }
-    return typeof (button as NavigationButton).iconPath === 'string' &&
-        ((button as NavigationButton).tooltip === undefined || typeof (button as NavigationButton).tooltip === 'string') &&
-        ((button as NavigationButton).enabled === undefined || typeof (button as NavigationButton).enabled === 'boolean') &&
-        ((button as NavigationButton).onClick === undefined || typeof (button as NavigationButton).onClick === 'function');
+    const castedButton = button as NavigationButton;
+    return typeof castedButton.iconPath === 'string' &&
+        (castedButton.tooltip === undefined || typeof castedButton.tooltip === 'string') &&
+        (castedButton.enabled === undefined || typeof castedButton.enabled === 'boolean') &&
+        (castedButton.onClick === undefined || typeof castedButton.onClick === 'function');
 }
 
 

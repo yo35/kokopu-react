@@ -24,7 +24,17 @@
 
 import * as React from 'react';
 
-import { exception as kokopuException, i18n as kokopuI18n, Database, Game, GameVariant, MoveDescriptor, Position, isGameVariant, pgnRead } from 'kokopu';
+import {
+    exception as kokopuException,
+    i18n as kokopuI18n,
+    Database,
+    Game,
+    GameVariant,
+    MoveDescriptor,
+    Position,
+    isGameVariant,
+    pgnRead,
+} from 'kokopu';
 
 import { IllegalArgument } from '../exception';
 import { i18n } from '../i18n';
@@ -76,7 +86,9 @@ function splitGameVariantAndFEN(position: string): { variant: GameVariant, fen: 
         return { variant: 'regular', fen: position };
     }
     const variant = position.substring(0, separatorIndex);
-    return isGameVariant(variant) ? { variant: variant, fen: position.substring(separatorIndex + 1) } : { variant: 'regular', fen: position };
+    return isGameVariant(variant) ?
+        { variant: variant, fen: position.substring(separatorIndex + 1) } :
+        { variant: 'regular', fen: position };
 }
 
 
@@ -84,7 +96,9 @@ function splitGameVariantAndFEN(position: string): { variant: GameVariant, fen: 
  * Try to interpret the given object `move` as a move descriptor based on the given position.
  */
 export function parseMove(position: Position, move: MoveDescriptor | string | undefined, componentName: string):
-    { error: true, errorBox: React.JSX.Element } | { error: false, type: 'none' | 'null-move' } | { error: false, type: 'regular', move: MoveDescriptor } {
+    { error: true, errorBox: React.JSX.Element } |
+    { error: false, type: 'none' | 'null-move' } |
+    { error: false, type: 'regular', move: MoveDescriptor } {
 
     if (move === undefined || move === null) {
         return { error: false, type: 'none' };
@@ -98,7 +112,15 @@ export function parseMove(position: Position, move: MoveDescriptor | string | un
                 return { error: false, type: 'null-move' };
             }
             else {
-                return { error: true, errorBox: <ErrorBox title={i18n.INVALID_NOTATION_ERROR_TITLE} message={kokopuI18n.ILLEGAL_NULL_MOVE} /> };
+                return {
+                    error: true,
+                    errorBox: (
+                        <ErrorBox
+                            title={i18n.INVALID_NOTATION_ERROR_TITLE}
+                            message={kokopuI18n.ILLEGAL_NULL_MOVE}
+                        />
+                    ),
+                };
             }
         }
         else {
@@ -108,7 +130,10 @@ export function parseMove(position: Position, move: MoveDescriptor | string | un
             catch (e) {
                 // istanbul ignore else
                 if (e instanceof kokopuException.InvalidNotation) {
-                    return { error: true, errorBox: <ErrorBox title={i18n.INVALID_NOTATION_ERROR_TITLE} message={e.message} /> };
+                    return {
+                        error: true,
+                        errorBox: <ErrorBox title={i18n.INVALID_NOTATION_ERROR_TITLE} message={e.message} />,
+                    };
                 }
                 else {
                     throw e;
@@ -144,7 +169,15 @@ export function parseGame(game: Game | Database | string, gameIndex: number, com
             if (e instanceof kokopuException.InvalidPGN) {
                 return {
                     error: true,
-                    errorBox: <ErrorBox title={i18n.INVALID_PGN_ERROR_TITLE} message={e.message} text={e.pgn} errorIndex={e.index} lineNumber={e.lineNumber} />,
+                    errorBox: (
+                        <ErrorBox
+                            title={i18n.INVALID_PGN_ERROR_TITLE}
+                            message={e.message}
+                            text={e.pgn}
+                            errorIndex={e.index}
+                            lineNumber={e.lineNumber}
+                        />
+                    ),
                 };
             }
             else {

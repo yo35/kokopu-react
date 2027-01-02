@@ -51,6 +51,12 @@ testApp([ /* eslint-disable react/jsx-key */
     <NavigationBoard game={game} initialFlipped />,
     <NavigationBoard game={pgn} initialNodeId="end" initialFlipped flipped={false} />,
     <NavigationBoard game={pgn} gameIndex={1} initialNodeId="17w" onNodeIdChanged={onNodeIdChanged} />,
-    <NavigationBoard game={database} gameIndex={3} onNodeIdChanged={onNodeIdChanged} flipped onFlippedChanged={onFlippedChanged} />,
+    <NavigationBoard
+        game={database}
+        gameIndex={3}
+        onNodeIdChanged={onNodeIdChanged}
+        flipped
+        onFlippedChanged={onFlippedChanged}
+    />,
     <NavigationBoard game={gameWithNullMove} initialNodeId="2b" />,
 ]); /* eslint-enable react/jsx-key */

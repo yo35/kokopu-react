@@ -55,7 +55,12 @@ export interface ChessPieceIconProps {
 export function ChessPieceIcon({ size, type, pieceset = DEFAULT_PIECESET }: ChessPieceIconProps) {
 
     // Sanitize the inputs.
-    const localSize = sanitizeBoundedInteger(size, MIN_SQUARE_SIZE, MAX_SQUARE_SIZE, () => new IllegalArgument('ChessPieceIcon', 'size'));
+    const localSize = sanitizeBoundedInteger(
+        size,
+        MIN_SQUARE_SIZE,
+        MAX_SQUARE_SIZE,
+        () => new IllegalArgument('ChessPieceIcon', 'size'),
+    );
     const types = sanitizeChessPieceIconType(type, () => new IllegalArgument('ChessPieceIcon', 'type'));
     const piecesetData = piecesets[pieceset];
     if (!piecesetData) {
@@ -67,7 +72,9 @@ export function ChessPieceIcon({ size, type, pieceset = DEFAULT_PIECESET }: Ches
     const viewBox = `0 0 ${width} ${localSize}`;
     return (
         <svg className="kokopu-chessPieceIcon" viewBox={viewBox} width={width} height={localSize}>
-            {types.map((t, i) => <image key={i} x={i * localSize} y={0} width={localSize} height={localSize} href={piecesetData[t]} />)}
+            {types.map((t, i) => (
+                <image key={i} x={i * localSize} y={0} width={localSize} height={localSize} href={piecesetData[t]} />
+            ))}
         </svg>
     );
 }
@@ -76,7 +83,10 @@ export function ChessPieceIcon({ size, type, pieceset = DEFAULT_PIECESET }: Ches
 /**
  * Sanitization method for the small-screen limits parameter.
  */
-function sanitizeChessPieceIconType(type: ChessPieceIconType | ChessPieceIconType[], exceptionBuilder: () => IllegalArgument): ChessPieceIconType[] {
+function sanitizeChessPieceIconType(
+    type: ChessPieceIconType | ChessPieceIconType[],
+    exceptionBuilder: () => IllegalArgument,
+): ChessPieceIconType[] {
     if (Array.isArray(type)) {
         return type.map(t => {
             if (!isChessPieceIconType(t)) {

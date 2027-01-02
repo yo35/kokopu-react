@@ -44,7 +44,8 @@ export interface ArrowMarkerIconProps {
     size: number,
 
     /**
-     * [CSS color](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value) to use to colorize the icon (for example: `'green'`, `'#ff0000'`...).
+     * [CSS color](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value)
+     * to use to colorize the icon (for example: `'green'`, `'#ff0000'`...).
      */
     color: string,
 }
@@ -64,7 +65,12 @@ export class ArrowMarkerIcon extends React.Component<ArrowMarkerIconProps> {
     render() {
 
         // Sanitize the inputs.
-        const size = sanitizeBoundedInteger(this.props.size, MIN_SQUARE_SIZE, MAX_SQUARE_SIZE, () => new IllegalArgument('ArrowMarkerIcon', 'size'));
+        const size = sanitizeBoundedInteger(
+            this.props.size,
+            MIN_SQUARE_SIZE,
+            MAX_SQUARE_SIZE,
+            () => new IllegalArgument('ArrowMarkerIcon', 'size'),
+        );
         const color = sanitizeString(this.props.color);
 
         // Render the component.

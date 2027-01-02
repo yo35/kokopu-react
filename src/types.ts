@@ -57,7 +57,8 @@ export function isChessPieceIconType(iconType: unknown): iconType is ChessPieceI
 /**
  * Set of parameters describing the colors to use to render a {@link Chessboard} component.
  *
- * Each color is defined as string, that must be interpreted as a [CSS color](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value).
+ * Each color is defined as string, that must be interpreted as a
+ * [CSS color](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value).
  */
 export type Colorset = {
 
@@ -165,8 +166,10 @@ export function isPieceSymbolMapping(mapping: unknown): mapping is PieceSymbolMa
  * Symbol that can be chosen to decorate a square in a {@link Chessboard}.
  */
 export type AnnotationSymbol = 'plus' | 'times' | 'dot' | 'circle' |
-    'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'J' | 'K' | 'L' | 'M' | 'N' | 'O' | 'P' | 'Q' | 'R' | 'S' | 'T' | 'U' | 'V' | 'W' | 'X' | 'Y' | 'Z' |
-    'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'i' | 'j' | 'k' | 'l' | 'm' | 'n' | 'o' | 'p' | 'q' | 'r' | 's' | 't' | 'u' | 'v' | 'w' | 'x' | 'y' | 'z' |
+    'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'J' | 'K' | 'L' | 'M' |
+    'N' | 'O' | 'P' | 'Q' | 'R' | 'S' | 'T' | 'U' | 'V' | 'W' | 'X' | 'Y' | 'Z' |
+    'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'i' | 'j' | 'k' | 'l' | 'm' |
+    'n' | 'o' | 'p' | 'q' | 'r' | 's' | 't' | 'u' | 'v' | 'w' | 'x' | 'y' | 'z' |
     '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9';
 
 
@@ -231,17 +234,21 @@ export function flattenSquareMarkers(markers: SquareMarkerSet): string {
 /**
  * Transform a {@link TextMarkerSet} into a comma-separated string.
  *
- * @param markers - For example: `{ e4: { symbol: 'A', color: 'g' }, d5: { symbol: 'z', color: 'r' }, h3: { symbol: 'plus', color: 'y' } }`
- * @returns For example: `'Rzd5,GAe4,Y(plus)h3'`
+ * @param markers - For example: `{ d5: { symbol: 'z', color: 'r' }, h3: { symbol: 'plus', color: 'y' } }`
+ * @returns For example: `'Rzd5,Y(plus)h3'`
  */
 export function flattenTextMarkers(markers: TextMarkerSet): string {
     if (typeof markers !== 'object' || markers === null) {
         throw new IllegalArgument('flattenTextMarkers()', 'markers');
     }
     return Object.entries(markers)
-        .filter(([ sq, desc ]) => isSquare(sq) && desc && isAnnotationColor(desc.color) && isAnnotationSymbol(desc.symbol))
+        .filter(([ sq, desc ]) => {
+            return isSquare(sq) && desc && isAnnotationColor(desc.color) && isAnnotationSymbol(desc.symbol);
+        })
         .sort((a, b) => a[0].localeCompare(b[0]))
-        .map(([ sq, desc ]) => desc.color.toUpperCase() + (desc.symbol.length === 1 ? desc.symbol : `(${desc.symbol})`) + sq)
+        .map(([ sq, desc ]) => {
+            return desc.color.toUpperCase() + (desc.symbol.length === 1 ? desc.symbol : `(${desc.symbol})`) + sq;
+        })
         .join(',');
 }
 
@@ -285,8 +292,8 @@ export function parseSquareMarkers(markers: string): SquareMarkerSet {
 /**
  * Parse a comma-separated string representing a {@link TextMarkerSet}.
  *
- * @param markers - For example: `'Rzd5,GAe4,Y(plus)h3'`
- * @returns For example: `{ e4: { symbol: 'A', color: 'g' }, d5: { symbol: 'z', color: 'r' }, h3: { symbol: 'plus', color: 'y' } }`
+ * @param markers - For example: `'Rzd5,Y(plus)h3'`
+ * @returns For example: `{ d5: { symbol: 'z', color: 'r' }, h3: { symbol: 'plus', color: 'y' } }`
  */
 export function parseTextMarkers(markers: string): TextMarkerSet {
     if (typeof markers !== 'string') {
@@ -294,7 +301,13 @@ export function parseTextMarkers(markers: string): TextMarkerSet {
     }
     return parseMarkers<Square, { symbol: AnnotationSymbol, color: AnnotationColor }>(markers, token => {
         return /^([BGRY])(?:([A-Za-z0-9])|\((plus|times|dot|circle)\))([a-h][1-8])$/.test(token) ?
-            { key: RegExp.$4 as Square, value: { symbol: (RegExp.$2 || RegExp.$3) as AnnotationSymbol, color: RegExp.$1.toLowerCase() as AnnotationColor } } :
+            {
+                key: RegExp.$4 as Square,
+                value: {
+                    symbol: (RegExp.$2 || RegExp.$3) as AnnotationSymbol,
+                    color: RegExp.$1.toLowerCase() as AnnotationColor,
+                },
+            } :
             undefined;
     });
 }
@@ -318,7 +331,10 @@ export function parseArrowMarkers(markers: string): ArrowMarkerSet {
 }
 
 
-function parseMarkers<K extends string, V>(markers: string, tokenParser: (token: string) => { key: K, value: V } | undefined): Partial<Record<K, V>> {
+function parseMarkers<K extends string, V>(
+    markers: string,
+    tokenParser: (token: string) => { key: K, value: V } | undefined,
+): Partial<Record<K, V>> {
     const result: Partial<Record<K, V>> = {};
     markers.split(',').map(token => tokenParser(token.trim())).forEach(marker => {
         if (marker) {

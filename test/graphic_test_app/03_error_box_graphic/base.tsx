@@ -29,13 +29,24 @@ import { ErrorBox } from '../../../dist/lib/index';
 testApp([ /* eslint-disable react/jsx-key */
 
     <ErrorBox title="I'm the title" message="I'm the message" />,
-    <ErrorBox title="The title" message="Keep both the beginning and the end" text="| Error: x <- is here" errorIndex={9} lineNumber={1} />,
+    <ErrorBox
+        title="The title"
+        message="Keep both the beginning and the end"
+        text="| Error: x <- is here"
+        errorIndex={9}
+        lineNumber={1}
+    />,
 
     <ErrorBox title="No error index" message="Nothing below" text="You will not see this..." />,
     <ErrorBox title="No error text" message="Nothing below" errorIndex={1} />,
     <ErrorBox title="Negative error index" message="Nothing below" text="You will not see this..." errorIndex={-1} />,
     <ErrorBox title="Too large error index" message="Nothing below" text="You will not see this..." errorIndex={100} />,
-    <ErrorBox title="Error index not an integer" message="Nothing below" text="You will not see this..." errorIndex={2.3} />,
+    <ErrorBox
+        title="Error index not an integer"
+        message="Nothing below"
+        text="You will not see this..."
+        errorIndex={2.3}
+    />,
 
     <ErrorBox
         title="Cut the end of the text"
@@ -55,6 +66,12 @@ testApp([ /* eslint-disable react/jsx-key */
         text={'This is the first line\n| x |\nThis is the third line'}
         errorIndex={25} lineNumber={2}
     />,
-    <ErrorBox title="Single character text" message="The text is 1-character long" text="x" errorIndex={0} lineNumber={1.1} />,
+    <ErrorBox
+        title="Single character text"
+        message="The text is 1-character long"
+        text="x"
+        errorIndex={0}
+        lineNumber={1.1}
+    />,
 
 ]); /* eslint-enable react/jsx-key */

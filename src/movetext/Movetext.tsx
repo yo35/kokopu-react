@@ -32,7 +32,12 @@ import { PieceSymbolMapping } from '../types';
 
 import { StaticBoardGraphicProps } from '../chessboard/BoardProperties';
 import { parseGame } from '../errorbox/parsing';
-import { firstNodeId as firstNodeIdImpl, previousNodeId as previousNodeIdImpl, nextNodeId as nextNodeIdImpl, lastNodeId as lastNodeIdImpl } from '../navigationboard/NavigationField';
+import {
+    firstNodeId as firstNodeIdImpl,
+    previousNodeId as previousNodeIdImpl,
+    nextNodeId as nextNodeIdImpl,
+    lastNodeId as lastNodeIdImpl,
+} from '../navigationboard/NavigationField';
 import { moveFormatter } from './moveFormatter';
 import { MovetextImpl } from './MovetextImpl';
 
@@ -48,21 +53,25 @@ export type MoveSelectEventOrigin = 'key-first' | 'key-previous' | 'key-next' | 
 export interface MovetextProps {
 
     /**
-     * Displayed game. Can be a [kokopu.Game](https://kokopu.yo35.org/docs/current/classes/Game.html) object,
+     * Displayed game. Can be a
+     * [kokopu.Game](https://kokopu.yo35.org/docs/current/classes/Game.html) object,
      * a [kokopu.Database](https://kokopu.yo35.org/docs/current/classes/Database.html) object,
      * or a [PGN string](https://en.wikipedia.org/wiki/Portable_Game_Notation).
      */
     game: Game | Database | string,
 
     /**
-     * Index of the game to display (only if attribute `game` is a [kokopu.Database](https://kokopu.yo35.org/docs/current/classes/Database.html)
-     * or a [PGN string](https://en.wikipedia.org/wiki/Portable_Game_Notation)): `0` for the first game of the database/PGN, `1` for the second one, etc.
+     * Index of the game to display (only if attribute `game` is a
+     * [kokopu.Database](https://kokopu.yo35.org/docs/current/classes/Database.html)
+     * or a [PGN string](https://en.wikipedia.org/wiki/Portable_Game_Notation)):
+     * `0` for the first game of the database/PGN, `1` for the second one, etc.
      * If omitted, the first game of the database/PGN is displayed.
      */
     gameIndex: number,
 
     /**
-     * Options applicable to the diagrams in the comments. See [Chessboard](#/Components/Chessboard) for more details about each option.
+     * Options applicable to the diagrams in the comments.
+     * See [Chessboard](#/Components/Chessboard) for more details about each option.
      */
     diagramOptions: Partial<StaticBoardGraphicProps> & {
         flipped?: boolean,
@@ -90,7 +99,8 @@ export interface MovetextProps {
     selection?: string,
 
     /**
-     * Type of action allowed with the mouse/keys on the component. If undefined, then the user cannot interact with the component.
+     * Type of action allowed with the mouse/keys on the component. If undefined,
+     * the user cannot interact with the component.
      *
      * - `'selectMove'` allows the user to select a move.
      */
@@ -99,14 +109,21 @@ export interface MovetextProps {
     /**
      * Callback invoked when the user selects a move (only if `interactionMode` is set to `'selectMove'`).
      *
-     * @param nodeId - ID of the selected move (as returned by [kokopu.Node#id](https://kokopu.yo35.org/docs/current/classes/Node.html#id)),
-     *                 `'start'` for the beginning of the main variation, or `undefined` if the user unselects the previously selected move.
+     * @param nodeId - ID of the selected move (as returned by
+     *                 [kokopu.Node#id](https://kokopu.yo35.org/docs/current/classes/Node.html#id)),
+     *                 `'start'` for the beginning of the main variation, or `undefined` if the user
+     *                 unselects the previously selected move.
      * @param evtOrigin - Origin of the event. Can be:
-     *                    - `'key-first'`: the event has been triggered by the "go-to-first-move" key (aka. the home key),
-     *                    - `'key-previous'`: the event has been triggered by the "go-to-previous-move" key (aka. the arrow left key),
-     *                    - `'key-next'`: the event has been triggered by the "go-to-next-move" key (aka. the arrow right key),
-     *                    - `'key-last'`: the event has been triggered by the "go-to-last-move" key (aka. the end key),
-     *                    - `'key-exit'`: the event has been triggered by the "unselect-move" key (aka. the escape key),
+     *                    - `'key-first'`: the event has been triggered by the "go-to-first-move" key
+     *                      (aka. the home key),
+     *                    - `'key-previous'`: the event has been triggered by the "go-to-previous-move" key
+     *                      (aka. the arrow left key),
+     *                    - `'key-next'`: the event has been triggered by the "go-to-next-move" key
+     *                      (aka. the arrow right key),
+     *                    - `'key-last'`: the event has been triggered by the "go-to-last-move" key
+     *                      (aka. the end key),
+     *                    - `'key-exit'`: the event has been triggered by the "unselect-move" key
+     *                      (aka. the escape key),
      *                    - `'click'`: the event has been triggered by a mouse click on a move.
      */
     onMoveSelected?: (nodeId: string | undefined, evtOrigin: MoveSelectEventOrigin) => void,
@@ -114,7 +131,8 @@ export interface MovetextProps {
 
 
 /**
- * Display a chess game, i.e. the headers (name of the players, event, etc.), the moves, and all the related annotations if any (comments, variations, NAGs...).
+ * Display a chess game, i.e. the headers (name of the players, event, etc.), the moves,
+ * and all the related annotations if any (comments, variations, NAGs...).
  */
 export class Movetext extends React.Component<MovetextProps> {
 
@@ -154,8 +172,13 @@ export class Movetext extends React.Component<MovetextProps> {
             <MovetextImpl
                 ref={this.implRef}
                 game={info.game}
-                diagramOptions={this.props.diagramOptions} moveFormatter={formatter} diagramVisible={diagramVisible} headerVisible={headerVisible}
-                selection={selection} interactionMode={interactionMode} onMoveSelected={onMoveSelected}
+                diagramOptions={this.props.diagramOptions}
+                moveFormatter={formatter}
+                diagramVisible={diagramVisible}
+                headerVisible={headerVisible}
+                selection={selection}
+                interactionMode={interactionMode}
+                onMoveSelected={onMoveSelected}
             />
         );
     }

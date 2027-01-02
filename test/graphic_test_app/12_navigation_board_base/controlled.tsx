@@ -39,5 +39,12 @@ function onFlippedChanged(flipped: boolean) {
 testApp([ /* eslint-disable react/jsx-key */
     <NavigationBoard game={pgn} gameIndex={1} nodeId="17w" onNodeIdChanged={onNodeIdChanged} />,
     <NavigationBoard game={pgn} initialNodeId="3w" nodeId="end" onFlippedChanged={onFlippedChanged} />,
-    <NavigationBoard game={pgn} gameIndex={3} nodeId="whatever..." onNodeIdChanged={onNodeIdChanged} flipped={false} onFlippedChanged={onFlippedChanged} />,
+    <NavigationBoard
+        game={pgn}
+        gameIndex={3}
+        nodeId="whatever..."
+        onNodeIdChanged={onNodeIdChanged}
+        flipped={false}
+        onFlippedChanged={onFlippedChanged}
+    />,
 ]); /* eslint-enable react/jsx-key */

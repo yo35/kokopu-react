@@ -28,7 +28,9 @@
 export namespace i18n {
 
 /* eslint-disable prefer-const, @stylistic/indent */
-// WARNING: all those constants must be declared with "let" to allow them to be re-defined if necessary by consumer codes.
+
+// WARNING: all those constants must be declared with "let" to allow them to be re-defined if necessary
+// by consumer codes.
 
 // Error box
 export let LINE = 'line {0}';

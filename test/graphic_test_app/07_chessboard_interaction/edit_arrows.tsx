@@ -32,12 +32,30 @@ function onArrowEdited(from: Square, to: Square) {
 }
 
 testApp([ /* eslint-disable react/jsx-key */
-    <Chessboard squareSize={50} coordinateVisible={false} interactionMode="editArrows" onArrowEdited={onArrowEdited} editedArrowColor="g" />,
     <Chessboard
-        squareSize={50} coordinateVisible={false} interactionMode="editArrows" onArrowEdited={onArrowEdited} editedArrowColor="r" flipped
-        squareMarkers="Gc5" arrowMarkers="Yh3f6"
+        squareSize={50}
+        coordinateVisible={false}
+        interactionMode="editArrows"
+        onArrowEdited={onArrowEdited}
+        editedArrowColor="g"
+    />,
+    <Chessboard
+        squareSize={50}
+        coordinateVisible={false}
+        interactionMode="editArrows"
+        onArrowEdited={onArrowEdited}
+        editedArrowColor="r"
+        flipped
+        squareMarkers="Gc5"
+        arrowMarkers="Yh3f6"
     />,
     <IframePortal>
-        <Chessboard squareSize={40} coordinateVisible={false} interactionMode="editArrows" onArrowEdited={onArrowEdited} editedArrowColor="b" />
+        <Chessboard
+            squareSize={40}
+            coordinateVisible={false}
+            interactionMode="editArrows"
+            onArrowEdited={onArrowEdited}
+            editedArrowColor="b"
+        />
     </IframePortal>,
 ]); /* eslint-enable react/jsx-key */

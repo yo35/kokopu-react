@@ -48,7 +48,13 @@ export class NavigationField extends React.Component<NavigationFieldProps> {
     render() {
         return (
             <div className="kokopu-focusFieldContainer">
-                <a className="kokopu-focusField" href="#" ref={this.focusFieldRef} onKeyDown={evt => this.handleKeyDown(evt)}></a>
+                <a
+                    className="kokopu-focusField"
+                    href="#"
+                    ref={this.focusFieldRef}
+                    onKeyDown={evt => this.handleKeyDown(evt)}
+                >
+                </a>
             </div>
         );
     }
@@ -77,7 +83,11 @@ export class NavigationField extends React.Component<NavigationFieldProps> {
 }
 
 
-function doHandleKeyDown(evt: React.KeyboardEvent<HTMLAnchorElement>, targetKey: string, targetCallback: (() => void) | undefined) {
+function doHandleKeyDown(
+    evt: React.KeyboardEvent<HTMLAnchorElement>,
+    targetKey: string,
+    targetCallback: (() => void) | undefined,
+) {
 
     // Skip if the pressed key does not match the target key.
     if (evt.key !== targetKey) {

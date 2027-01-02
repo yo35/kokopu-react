@@ -22,7 +22,15 @@
  * -------------------------------------------------------------------------- */
 
 
-const { describeWithBrowser, itCustom, setSandbox, compareSandbox, takeScreenshot, compareScreenshot, itChecksScreenshots } = require('./common/graphic');
+const {
+    describeWithBrowser,
+    itCustom,
+    setSandbox,
+    compareSandbox,
+    takeScreenshot,
+    compareScreenshot,
+    itChecksScreenshots,
+} = require('./common/graphic');
 const { By, Key } = require('selenium-webdriver');
 const assert = require('node:assert/strict');
 
@@ -68,7 +76,15 @@ describeWithBrowser('Movetext interaction', browserContext => {
         { searchedText: 'Nc6', expectedText: tpl('1b-v0-2b', 'click') },
     ]);
 
-    function itCheckKeyboardActions(itemIndex, label, expectedOnGoFirst, expectedOnGoPrevious, expectedOnGoNext, expectedOnGoLast, expectedOnExit) {
+    function itCheckKeyboardActions(
+        itemIndex,
+        label,
+        expectedOnGoFirst,
+        expectedOnGoPrevious,
+        expectedOnGoNext,
+        expectedOnGoLast,
+        expectedOnExit,
+    ) {
         itCustom(browserContext, '11_movetext_interaction/select_moves', itemIndex, label, async element => {
             const focusFieldElements = await element.findElements(By.className('kokopu-focusField'));
 
@@ -115,16 +131,61 @@ describeWithBrowser('Movetext interaction', browserContext => {
 
     itCheckKeyboardActions(0, 'key on disabled', '', '', '', '', '');
     itCheckKeyboardActions(1, 'key on unselected', '', '', '', '', '');
-    itCheckKeyboardActions(3, 'key on with variations 1', tpl('start', 'key-first'), tpl('1b-v0-2b', 'key-previous'), tpl('1b-v0-3w-v0-3b', 'key-next'),
-        tpl('1b-v0-3w-v0-4w', 'key-last'), TPL_EXIT);
-    itCheckKeyboardActions(4, 'key on with variations 2', tpl('start', 'key-first'), tpl('1b-v0-2w', 'key-previous'), tpl('1b-v0-3w', 'key-next'),
-        tpl('1b-v0-3w', 'key-last'), TPL_EXIT);
-    itCheckKeyboardActions(5, 'key on start selected', '', '', tpl('1w', 'key-next'), tpl('6b', 'key-last'), TPL_EXIT);
-    itCheckKeyboardActions(6, 'key on first selected', tpl('start', 'key-first'), tpl('start', 'key-previous'), tpl('1b', 'key-next'), tpl('6b', 'key-last'), TPL_EXIT);
-    itCheckKeyboardActions(7, 'key on last selected', tpl('start', 'key-first'), tpl('6w', 'key-previous'), '', '', TPL_EXIT);
+    itCheckKeyboardActions(
+        3,
+        'key on with variations 1',
+        tpl('start', 'key-first'),
+        tpl('1b-v0-2b', 'key-previous'),
+        tpl('1b-v0-3w-v0-3b', 'key-next'),
+        tpl('1b-v0-3w-v0-4w', 'key-last'),
+        TPL_EXIT,
+    );
+    itCheckKeyboardActions(
+        4,
+        'key on with variations 2',
+        tpl('start', 'key-first'),
+        tpl('1b-v0-2w', 'key-previous'),
+        tpl('1b-v0-3w', 'key-next'),
+        tpl('1b-v0-3w', 'key-last'),
+        TPL_EXIT,
+    );
+    itCheckKeyboardActions(
+        5,
+        'key on start selected',
+        '',
+        '',
+        tpl('1w', 'key-next'),
+        tpl('6b', 'key-last'),
+        TPL_EXIT,
+    );
+    itCheckKeyboardActions(
+        6,
+        'key on first selected',
+        tpl('start', 'key-first'),
+        tpl('start', 'key-previous'),
+        tpl('1b', 'key-next'),
+        tpl('6b', 'key-last'),
+        TPL_EXIT,
+    );
+    itCheckKeyboardActions(
+        7,
+        'key on last selected',
+        tpl('start', 'key-first'),
+        tpl('6w', 'key-previous'),
+        '',
+        '',
+        TPL_EXIT,
+    );
     itCheckKeyboardActions(8, 'key on invalid selection', '', '', '', '', '');
-    itCheckKeyboardActions(9, 'key on sub-variation selected', tpl('start', 'key-first'), tpl('1w', 'key-previous'), tpl('1b-v0-1b', 'key-next'),
-        tpl('1b-v0-3w', 'key-last'), TPL_EXIT);
+    itCheckKeyboardActions(
+        9,
+        'key on sub-variation selected',
+        tpl('start', 'key-first'),
+        tpl('1w', 'key-previous'),
+        tpl('1b-v0-1b', 'key-next'),
+        tpl('1b-v0-3w', 'key-last'),
+        TPL_EXIT,
+    );
 
     itChecksScreenshots(browserContext, '11_movetext_interaction/error', [
         'wrong interaction mode',

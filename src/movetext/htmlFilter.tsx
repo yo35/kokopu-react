@@ -101,13 +101,15 @@ class HtmlSanitizer {
 
     constructor({ allowedTags, allowedAttributes }: HtmlSanitizerProps) {
         this.#allowedTags = allowedTags ? new Set(allowedTags) : new Set();
-        this.#allowedAttributes = allowedAttributes ? new Map(Object.entries(allowedAttributes).map(([ k, v ]) => [ k, new Set(v) ])) : new Map();
+        this.#allowedAttributes = allowedAttributes ?
+            new Map(Object.entries(allowedAttributes).map(([ k, v ]) => [ k, new Set(v) ])) :
+            new Map();
     }
 
     /**
      * @param text - HTML string to be parsed.
-     * @returns React object corresponding to the given HTML string. Can also be a fragment, or just a simple string if the given HTML string
-     *          does not contain any HTML tag.
+     * @returns React object corresponding to the given HTML string. Can also be a fragment, or just a simple string
+     *          if the given HTML string does not contain any HTML tag.
      */
     parse(text: string): React.ReactNode {
         const dom = htmlparser2.parseDocument(text);
@@ -143,7 +145,9 @@ class HtmlSanitizer {
             return node.data;
         }
         else if (node.type === 'tag') {
-            const children = NO_CHILDREN_TAGS.has(node.name) ? undefined : node.children.map(child => this.processNode(child));
+            const children = NO_CHILDREN_TAGS.has(node.name) ?
+                undefined :
+                node.children.map(child => this.processNode(child));
             if (this.#allowedTags.has(node.name)) {
                 const attributes = this.filterAttributes(node.name, node.attribs);
                 attributes['key'] = this.allocateKey();
@@ -169,7 +173,7 @@ class HtmlSanitizer {
     }
 
     private isAttributeAllowed(nodeName: string, attribute: string) {
-        if (attribute === 'key' || attribute === 'ref' || attribute === 'className') { // Those attributes are always forbidden.
+        if (attribute === 'key' || attribute === 'ref' || attribute === 'className') { // Attributes always forbidden.
             return false;
         }
         const allowedAttributesForCurrent = this.#allowedAttributes.get(nodeName);

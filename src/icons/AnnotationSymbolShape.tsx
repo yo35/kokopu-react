@@ -56,7 +56,8 @@ interface AnnotationSymbolShapeProps {
     symbol: AnnotationSymbol,
 
     /**
-     * [CSS color](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value) to use to colorize the shape (for example: `'green'`, `'#ff0000'`...).
+     * [CSS color](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value)
+     * to use to colorize the shape (for example: `'green'`, `'#ff0000'`...).
      */
     color: string,
 }
@@ -71,7 +72,16 @@ export function AnnotationSymbolShape({ x, y, size, symbol, color }: AnnotationS
     }
     else if (symbol === 'circle') {
         const thickness = size * SHAPE_THICKNESS_FACTOR;
-        return <circle className="kokopu-symbolCircle" cx={x} cy={y} r={size * CIRCLE_RADIUS_FACTOR} stroke={color} strokeWidth={thickness} />;
+        return (
+            <circle
+                className="kokopu-symbolCircle"
+                cx={x}
+                cy={y}
+                r={size * CIRCLE_RADIUS_FACTOR}
+                stroke={color}
+                strokeWidth={thickness}
+            />
+        );
     }
     else {
         const text = symbol === 'plus' ? '+' : symbol === 'times' ? '\u00d7' : symbol;

@@ -41,22 +41,59 @@ const SYMBOL_TIMES: AnnotationSymbol = 'times';
 
 const squareMarkers2 = { e4: G, g5: R, g1: Y, h4: B };
 const arrowMarkers2 = { c3a2: B, c4a4: G, c5a6: R, c6a8: Y, d6c8: B, e6e8: G, f6g8: R };
-const textMarkers2 = { g3: { symbol: SYMBOL_H, color: R }, g5: { symbol: SYMBOL_M, color: G }, h4: { symbol: SYMBOL_TIMES, color: Y } };
+const textMarkers2 = {
+    g3: { symbol: SYMBOL_H, color: R },
+    g5: { symbol: SYMBOL_M, color: G },
+    h4: { symbol: SYMBOL_TIMES, color: Y },
+};
 
 const squareMarkers3 = { b5: R, e4: G, h5: Y, e2: B };
 const arrowMarkers3 = { d1h5: G, a5f4: R, c7c3: Y, g7g7: G };
 const textMarkers3 = 'G5c6,R(plus)a1,G(times)b1,B(dot)a2,Y(circle)b2';
 
 testApp([ /* eslint-disable react/jsx-key */
-    <Chessboard squareMarkers={squareMarkers1} arrowMarkers={arrowMarkers1} textMarkers={textMarkers1} flipped={false} coordinateVisible />,
-    <Chessboard squareMarkers={squareMarkers1} arrowMarkers={arrowMarkers1} textMarkers={textMarkers1} flipped coordinateVisible />,
-    <Chessboard squareMarkers={squareMarkers2} arrowMarkers={arrowMarkers2} textMarkers={textMarkers2} flipped={false} coordinateVisible={false} />,
-    <Chessboard squareMarkers={squareMarkers2} arrowMarkers={arrowMarkers2} textMarkers={textMarkers2} flipped coordinateVisible={false} />,
     <Chessboard
-        squareMarkers={squareMarkers3} arrowMarkers={arrowMarkers3} textMarkers={textMarkers3} flipped={false} coordinateVisible={false} position="empty"
+        squareMarkers={squareMarkers1}
+        arrowMarkers={arrowMarkers1}
+        textMarkers={textMarkers1}
+        flipped={false}
+        coordinateVisible
     />,
     <Chessboard
-        squareMarkers={squareMarkers3} arrowMarkers={arrowMarkers3} textMarkers={textMarkers3} flipped coordinateVisible
+        squareMarkers={squareMarkers1}
+        arrowMarkers={arrowMarkers1}
+        textMarkers={textMarkers1}
+        flipped
+        coordinateVisible
+    />,
+    <Chessboard
+        squareMarkers={squareMarkers2}
+        arrowMarkers={arrowMarkers2}
+        textMarkers={textMarkers2}
+        flipped={false}
+        coordinateVisible={false}
+    />,
+    <Chessboard
+        squareMarkers={squareMarkers2}
+        arrowMarkers={arrowMarkers2}
+        textMarkers={textMarkers2}
+        flipped
+        coordinateVisible={false}
+    />,
+    <Chessboard
+        squareMarkers={squareMarkers3}
+        arrowMarkers={arrowMarkers3}
+        textMarkers={textMarkers3}
+        flipped={false}
+        coordinateVisible={false}
+        position="empty"
+    />,
+    <Chessboard
+        squareMarkers={squareMarkers3}
+        arrowMarkers={arrowMarkers3}
+        textMarkers={textMarkers3}
+        flipped
+        coordinateVisible
         position="8/8/1r6/8/5k1K/8/8/8 b - - 0 1"
     />,
 ]); /* eslint-enable react/jsx-key */

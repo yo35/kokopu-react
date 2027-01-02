@@ -29,7 +29,9 @@ import { Chessboard } from '../../../dist/lib/index';
 function TestComponent() {
 
     const [ clicked, setClicked ] = React.useState(false);
-    const position = clicked ? 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1' : 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+    const position = clicked ?
+        'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1' :
+        'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
     const move = clicked ? 'Nf6' : 'e4';
 
     function onClick() {

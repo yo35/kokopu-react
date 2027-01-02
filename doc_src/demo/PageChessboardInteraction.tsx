@@ -25,8 +25,21 @@
 import * as React from 'react';
 import { Position, Color, ColoredPiece, Square, SquareCouple, oppositeColor } from 'kokopu';
 
-import { AnnotationColor, AnnotationSymbol, SquareMarkerSet, TextMarkerSet, ArrowMarkerSet, Chessboard, ChessboardProps, SquareMarkerIcon, TextMarkerIcon, ArrowMarkerIcon,
-    flattenSquareMarkers, flattenTextMarkers, flattenArrowMarkers } from '../../src/index';
+import {
+    AnnotationColor,
+    AnnotationSymbol,
+    SquareMarkerSet,
+    TextMarkerSet,
+    ArrowMarkerSet,
+    Chessboard,
+    ChessboardProps,
+    SquareMarkerIcon,
+    TextMarkerIcon,
+    ArrowMarkerIcon,
+    flattenSquareMarkers,
+    flattenTextMarkers,
+    flattenArrowMarkers,
+} from '../../src/index';
 import { buildComponentDemoCode } from './util';
 
 import Box from '@mui/material/Box';
@@ -54,7 +67,8 @@ const DEFAULT_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 interface PageState {
     position: Position,
     flipped: boolean,
-    interactionMode: 'none' | 'addRemovePieces' | 'movePieces' | 'playMoves' | 'editSquareMarkers' | 'editTextMarkers' | 'editArrowMarkers',
+    interactionMode: 'none' | 'addRemovePieces' | 'movePieces' | 'playMoves' | 'editSquareMarkers' |
+        'editTextMarkers' | 'editArrowMarkers',
     pieceEditMode: ColoredPiece,
     squareMarkerColor: AnnotationColor,
     textMarkerColor: AnnotationColor,
@@ -101,9 +115,20 @@ export default class Page extends React.Component<object, PageState> {
                 <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
                     <FormControlLabel
                         label="Flip"
-                        control={<Switch checked={this.state.flipped} onChange={() => this.setState({ flipped: !this.state.flipped })} color="primary" />}
+                        control={(
+                            <Switch
+                                checked={this.state.flipped}
+                                onChange={() => this.setState({ flipped: !this.state.flipped })}
+                                color="primary"
+                            />
+                        )}
                     />
-                    <Button color="primary" size="small" variant="contained" onClick={() => this.handleTurnClicked(oppositeColor(this.state.position.turn()))}>
+                    <Button
+                        color="primary"
+                        size="small"
+                        variant="contained"
+                        onClick={() => this.handleTurnClicked(oppositeColor(this.state.position.turn()))}
+                    >
                         Change turn
                     </Button>
                     <ButtonGroup color="primary" size="small">
@@ -113,7 +138,12 @@ export default class Page extends React.Component<object, PageState> {
                 </Stack>
                 <Box>
                     <Typography gutterBottom>Interaction mode</Typography>
-                    <RadioGroup value={this.state.interactionMode} onChange={evt => this.setState({ interactionMode: evt.target.value as PageState['interactionMode'] })}>
+                    <RadioGroup
+                        value={this.state.interactionMode}
+                        onChange={
+                            evt => this.setState({ interactionMode: evt.target.value as PageState['interactionMode'] })
+                        }
+                    >
                         <FormControlLabel value="none" control={<Radio color="primary" />} label="None" />
                         <FormControlLabel
                             value="addRemovePieces" control={<Radio color="primary" />}
@@ -125,13 +155,23 @@ export default class Page extends React.Component<object, PageState> {
                             )}
                         />
                         <FormControlLabel value="movePieces" control={<Radio color="primary" />} label="Move pieces" />
-                        <FormControlLabel value="playMoves" control={<Radio color="primary" />} label="Move pieces (obeying chess rules)" />
+                        <FormControlLabel
+                            value="playMoves"
+                            control={<Radio color="primary" />}
+                            label="Move pieces (obeying chess rules)"
+                        />
                         <FormControlLabel
                             value="editSquareMarkers" control={<Radio color="primary" />}
                             label={(
                                 <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
                                     <span>Edit square annotations</span>
-                                    {this.renderMarkerColorSelector('editSquareMarkers', this.state.squareMarkerColor, newColor => this.handleSquareMarkerColorChanged(newColor))}
+                                    {
+                                        this.renderMarkerColorSelector(
+                                            'editSquareMarkers',
+                                            this.state.squareMarkerColor,
+                                            newColor => this.handleSquareMarkerColorChanged(newColor),
+                                        )
+                                    }
                                 </Stack>
                             )}
                         />
@@ -140,7 +180,13 @@ export default class Page extends React.Component<object, PageState> {
                             label={(
                                 <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
                                     <span>Edit text annotations</span>
-                                    {this.renderMarkerColorSelector('editTextMarkers', this.state.textMarkerColor, newColor => this.handleTextMarkerColorChanged(newColor))}
+                                    {
+                                        this.renderMarkerColorSelector(
+                                            'editTextMarkers',
+                                            this.state.textMarkerColor,
+                                            newColor => this.handleTextMarkerColorChanged(newColor),
+                                        )
+                                    }
                                     {this.renderTextMarkerSymbolSelector()}
                                 </Stack>
                             )}
@@ -150,7 +196,13 @@ export default class Page extends React.Component<object, PageState> {
                             label={(
                                 <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
                                     <span>Edit arrow annotations</span>
-                                    {this.renderMarkerColorSelector('editArrowMarkers', this.state.arrowMarkerColor, newColor => this.handleArrowMarkerColorChanged(newColor))}
+                                    {
+                                        this.renderMarkerColorSelector(
+                                            'editArrowMarkers',
+                                            this.state.arrowMarkerColor,
+                                            newColor => this.handleArrowMarkerColorChanged(newColor),
+                                        )
+                                    }
                                 </Stack>
                             )}
                         />
@@ -167,21 +219,31 @@ export default class Page extends React.Component<object, PageState> {
         const pieceset = Chessboard.piecesets()['cburnett'];
         return (
             <Stack spacing={0.5}>
-                <ToggleButtonGroup value={this.state.pieceEditMode} exclusive size="small" onChange={(_, newMode) => this.handlePieceEditModeChanged(newMode)}>
-                    <ToggleButton value="wk"><img src={pieceset.wk} width={PIECE_ICON_SIZE} height={PIECE_ICON_SIZE} /></ToggleButton>
-                    <ToggleButton value="wq"><img src={pieceset.wq} width={PIECE_ICON_SIZE} height={PIECE_ICON_SIZE} /></ToggleButton>
-                    <ToggleButton value="wr"><img src={pieceset.wr} width={PIECE_ICON_SIZE} height={PIECE_ICON_SIZE} /></ToggleButton>
-                    <ToggleButton value="wb"><img src={pieceset.wb} width={PIECE_ICON_SIZE} height={PIECE_ICON_SIZE} /></ToggleButton>
-                    <ToggleButton value="wn"><img src={pieceset.wn} width={PIECE_ICON_SIZE} height={PIECE_ICON_SIZE} /></ToggleButton>
-                    <ToggleButton value="wp"><img src={pieceset.wp} width={PIECE_ICON_SIZE} height={PIECE_ICON_SIZE} /></ToggleButton>
+                <ToggleButtonGroup
+                    value={this.state.pieceEditMode}
+                    exclusive
+                    size="small"
+                    onChange={(_, newMode) => this.handlePieceEditModeChanged(newMode)}
+                >
+                    <ColoredPieceToggleButton coloredPiece="wk" pieceset={pieceset} />
+                    <ColoredPieceToggleButton coloredPiece="wq" pieceset={pieceset} />
+                    <ColoredPieceToggleButton coloredPiece="wr" pieceset={pieceset} />
+                    <ColoredPieceToggleButton coloredPiece="wb" pieceset={pieceset} />
+                    <ColoredPieceToggleButton coloredPiece="wn" pieceset={pieceset} />
+                    <ColoredPieceToggleButton coloredPiece="wp" pieceset={pieceset} />
                 </ToggleButtonGroup>
-                <ToggleButtonGroup value={this.state.pieceEditMode} exclusive size="small" onChange={(_, newMode) => this.handlePieceEditModeChanged(newMode)}>
-                    <ToggleButton value="bk"><img src={pieceset.bk} width={PIECE_ICON_SIZE} height={PIECE_ICON_SIZE} /></ToggleButton>
-                    <ToggleButton value="bq"><img src={pieceset.bq} width={PIECE_ICON_SIZE} height={PIECE_ICON_SIZE} /></ToggleButton>
-                    <ToggleButton value="br"><img src={pieceset.br} width={PIECE_ICON_SIZE} height={PIECE_ICON_SIZE} /></ToggleButton>
-                    <ToggleButton value="bb"><img src={pieceset.bb} width={PIECE_ICON_SIZE} height={PIECE_ICON_SIZE} /></ToggleButton>
-                    <ToggleButton value="bn"><img src={pieceset.bn} width={PIECE_ICON_SIZE} height={PIECE_ICON_SIZE} /></ToggleButton>
-                    <ToggleButton value="bp"><img src={pieceset.bp} width={PIECE_ICON_SIZE} height={PIECE_ICON_SIZE} /></ToggleButton>
+                <ToggleButtonGroup
+                    value={this.state.pieceEditMode}
+                    exclusive
+                    size="small"
+                    onChange={(_, newMode) => this.handlePieceEditModeChanged(newMode)}
+                >
+                    <ColoredPieceToggleButton coloredPiece="bk" pieceset={pieceset} />
+                    <ColoredPieceToggleButton coloredPiece="bq" pieceset={pieceset} />
+                    <ColoredPieceToggleButton coloredPiece="br" pieceset={pieceset} />
+                    <ColoredPieceToggleButton coloredPiece="bb" pieceset={pieceset} />
+                    <ColoredPieceToggleButton coloredPiece="bn" pieceset={pieceset} />
+                    <ColoredPieceToggleButton coloredPiece="bp" pieceset={pieceset} />
                 </ToggleButtonGroup>
             </Stack>
         );
@@ -191,25 +253,47 @@ export default class Page extends React.Component<object, PageState> {
         if (this.state.interactionMode !== 'editTextMarkers') {
             return undefined;
         }
-        const availableSymbols = [ 'plus', 'times', 'dot', 'circle' ].concat([ ...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789' ]);
+        const availableSymbols = [ 'plus', 'times', 'dot', 'circle' ]
+            .concat([ ...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789' ]);
         return (
-            <Select variant="standard" value={this.state.textMarkerSymbol} onChange={evt => this.setState({ textMarkerSymbol: evt.target.value as AnnotationSymbol })}>
+            <Select
+                variant="standard"
+                value={this.state.textMarkerSymbol}
+                onChange={evt => this.setState({ textMarkerSymbol: evt.target.value as AnnotationSymbol })}
+            >
                 {availableSymbols.map(mode => <MenuItem key={mode} value={mode}>{mode}</MenuItem>)}
             </Select>
         );
     }
 
-    private renderMarkerColorSelector(expectedInterationMode: PageState['interactionMode'], currentColor: AnnotationColor, onChange: (newColor: AnnotationColor | null) => void) {
+    private renderMarkerColorSelector(
+        expectedInterationMode: PageState['interactionMode'],
+        currentColor: AnnotationColor,
+        onChange: (newColor: AnnotationColor | null) => void,
+    ) {
         if (this.state.interactionMode !== expectedInterationMode) {
             return undefined;
         }
         const colorset = Chessboard.colorsets()['original'];
         return (
-            <ToggleButtonGroup value={currentColor} exclusive size="small" onChange={(_, newColor) => onChange(newColor)}>
-                <ToggleButton className="kokopu-fixTextTransform" value="b">{this.renderColorButtonLabel(colorset.cb)}</ToggleButton>
-                <ToggleButton className="kokopu-fixTextTransform" value="g">{this.renderColorButtonLabel(colorset.cg)}</ToggleButton>
-                <ToggleButton className="kokopu-fixTextTransform" value="r">{this.renderColorButtonLabel(colorset.cr)}</ToggleButton>
-                <ToggleButton className="kokopu-fixTextTransform" value="y">{this.renderColorButtonLabel(colorset.cy)}</ToggleButton>
+            <ToggleButtonGroup
+                value={currentColor}
+                exclusive
+                size="small"
+                onChange={(_, newColor) => onChange(newColor)}
+            >
+                <ToggleButton className="kokopu-fixTextTransform" value="b">
+                    {this.renderColorButtonLabel(colorset.cb)}
+                </ToggleButton>
+                <ToggleButton className="kokopu-fixTextTransform" value="g">
+                    {this.renderColorButtonLabel(colorset.cg)}
+                </ToggleButton>
+                <ToggleButton className="kokopu-fixTextTransform" value="r">
+                    {this.renderColorButtonLabel(colorset.cr)}
+                </ToggleButton>
+                <ToggleButton className="kokopu-fixTextTransform" value="y">
+                    {this.renderColorButtonLabel(colorset.cy)}
+                </ToggleButton>
             </ToggleButtonGroup>
         );
     }
@@ -362,7 +446,8 @@ export default class Page extends React.Component<object, PageState> {
         }
         else if (this.state.interactionMode === 'editTextMarkers') {
             const newTextMarkers = { ...this.state.textMarkers };
-            if (newTextMarkers[sq] && newTextMarkers[sq]!.color === this.state.textMarkerColor && newTextMarkers[sq]!.symbol === this.state.textMarkerSymbol) {
+            if (newTextMarkers[sq] && newTextMarkers[sq]!.color === this.state.textMarkerColor &&
+                newTextMarkers[sq]!.symbol === this.state.textMarkerSymbol) {
                 delete newTextMarkers[sq]; // eslint-disable-line @typescript-eslint/no-dynamic-delete
             }
             else {
@@ -372,7 +457,10 @@ export default class Page extends React.Component<object, PageState> {
         }
         else if (this.state.interactionMode === 'addRemovePieces') {
             const newPosition = new Position(this.state.position);
-            newPosition.square(sq, newPosition.square(sq) === this.state.pieceEditMode ? '-' : this.state.pieceEditMode);
+            newPosition.square(
+                sq,
+                newPosition.square(sq) === this.state.pieceEditMode ? '-' : this.state.pieceEditMode,
+            );
             this.setState({ position: newPosition });
         }
     }
@@ -393,4 +481,19 @@ export default class Page extends React.Component<object, PageState> {
         }
     }
 
+}
+
+
+interface ColoredPieceToggleButtonProps {
+    coloredPiece: ColoredPiece,
+    pieceset: Record<ColoredPiece, string>,
+}
+
+
+function ColoredPieceToggleButton({ coloredPiece, pieceset }: ColoredPieceToggleButtonProps) {
+    return (
+        <ToggleButton value={coloredPiece}>
+            <img src={pieceset[coloredPiece]} width={PIECE_ICON_SIZE} height={PIECE_ICON_SIZE} />
+        </ToggleButton>
+    );
 }

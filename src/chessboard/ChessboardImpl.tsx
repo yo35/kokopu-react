@@ -24,7 +24,19 @@
 
 import * as React from 'react';
 
-import { Color, Piece, ColoredPiece, Square, MoveDescriptor, Position, coordinatesToSquare, forEachSquare, oppositeColor, squareColor, squareToCoordinates } from 'kokopu';
+import {
+    Color,
+    Piece,
+    ColoredPiece,
+    Square,
+    MoveDescriptor,
+    Position,
+    coordinatesToSquare,
+    forEachSquare,
+    oppositeColor,
+    squareColor,
+    squareToCoordinates,
+} from 'kokopu';
 
 import { generateRandomId } from '../util';
 import { Colorset, Pieceset, AnnotationColor, SquareMarkerSet, TextMarkerSet, ArrowMarkerSet } from '../types';
@@ -132,7 +144,9 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
         // Render the whole canvas.
         const xmin = Math.round(-RANK_COORDINATE_WIDTH_FACTOR * fontSize);
         const ymin = 0;
-        const xmax = this.props.turnVisible ? 9 * this.props.squareSize + Math.round(TURN_FLAG_SPACING_FACTOR * this.props.squareSize) : 8 * this.props.squareSize;
+        const xmax = this.props.turnVisible ?
+            9 * this.props.squareSize + Math.round(TURN_FLAG_SPACING_FACTOR * this.props.squareSize) :
+            8 * this.props.squareSize;
         const ymax = 8 * this.props.squareSize + Math.round(FILE_COORDINATE_HEIGHT_FACTOR * fontSize);
         const viewBox = `${xmin} ${ymin} ${xmax - xmin} ${ymax - ymin}`;
         return (
@@ -156,7 +170,11 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
         if (this.props.move && this.props.animated) {
             return (
                 <Motion duration={MOTION_DURATION}>
-                    {motionCursor => (motionCursor === 1 ? this.renderBoardContentStill() : this.renderBoardContentAnimated(motionCursor))}
+                    {motionCursor => (
+                        motionCursor === 1 ?
+                            this.renderBoardContentStill() :
+                            this.renderBoardContentAnimated(motionCursor)
+                    )}
                 </Motion>
             );
         }
@@ -215,7 +233,16 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
 
     private renderSquare(sq: Square) {
         const { x, y } = this.getSquareCoordinates(sq);
-        return <rect key={sq} x={x} y={y} width={this.props.squareSize} height={this.props.squareSize} fill={this.props.colorset[squareColor(sq)]} />;
+        return (
+            <rect
+                key={sq}
+                x={x}
+                y={y}
+                width={this.props.squareSize}
+                height={this.props.squareSize}
+                fill={this.props.colorset[squareColor(sq)]}
+            />
+        );
     }
 
     private renderHoveredSquare() {
@@ -225,8 +252,22 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
         const { x, y } = this.getSquareCoordinates(this.state.hoveredSquare);
         const thickness = Math.max(2, Math.round(HOVER_MARKER_THICKNESS_FACTOR * this.props.squareSize));
         const size = this.props.squareSize - thickness;
-        const color = this.getColorForAnnotation(this.props.interactionMode === 'editArrows' ? this.props.editedArrowColor! : this.props.moveArrowColor);
-        return <rect className="kokopu-hoveredSquare" x={x + thickness / 2} y={y + thickness / 2} width={size} height={size} stroke={color} strokeWidth={thickness} />;
+        const color = this.getColorForAnnotation(
+            this.props.interactionMode === 'editArrows' ?
+                this.props.editedArrowColor! :
+                this.props.moveArrowColor,
+        );
+        return (
+            <rect
+                className="kokopu-hoveredSquare"
+                x={x + thickness / 2}
+                y={y + thickness / 2}
+                width={size}
+                height={size}
+                stroke={color}
+                strokeWidth={thickness}
+            />
+        );
     }
 
     private renderPiece(positionStill: Position, sq: Square) {
@@ -235,7 +276,16 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
             return undefined;
         }
         const { x, y } = this.getSquareCoordinates(sq);
-        return <image key={'piece-' + sq} x={x} y={y} width={this.props.squareSize} height={this.props.squareSize} href={this.props.pieceset[cp]} />;
+        return (
+            <image
+                key={'piece-' + sq}
+                x={x}
+                y={y}
+                width={this.props.squareSize}
+                height={this.props.squareSize}
+                href={this.props.pieceset[cp]}
+            />
+        );
     }
 
     private renderPieceAnimated(motionCursor: number, sq: Square) {
@@ -258,18 +308,38 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
             x = xTo * motionCursor + x * (1 - motionCursor);
             y = yTo * motionCursor + y * (1 - motionCursor);
         }
-        return <image key={'piece-' + sq} x={x} y={y} width={this.props.squareSize} height={this.props.squareSize} href={this.props.pieceset[cp]} />;
+        return (
+            <image
+                key={'piece-' + sq}
+                x={x}
+                y={y}
+                width={this.props.squareSize}
+                height={this.props.squareSize}
+                href={this.props.pieceset[cp]}
+            />
+        );
     }
 
     private renderDraggedPiece(positionStill: Position) {
-        if ((this.props.interactionMode !== 'movePieces' && this.props.interactionMode !== 'playMoves') || !this.state.draggedSquare) {
+        if ((this.props.interactionMode !== 'movePieces' && this.props.interactionMode !== 'playMoves') ||
+            !this.state.draggedSquare) {
             return undefined;
         }
-        const cp = positionStill.square(this.state.draggedSquare) as ColoredPiece; // `draggedSquare` cannot correspond to an empty square
+        // Remark: `draggedSquare` cannot correspond to an empty square.
+        const cp = positionStill.square(this.state.draggedSquare) as ColoredPiece;
         let { x, y } = this.getSquareCoordinates(this.state.draggedSquare);
         x = Math.min(Math.max(x + this.state.dragPosition!.x, 0), 7 * this.props.squareSize);
         y = Math.min(Math.max(y + this.state.dragPosition!.y, 0), 7 * this.props.squareSize);
-        return <image className="kokopu-pieceDraggable kokopu-dragging" x={x} y={y} width={this.props.squareSize} height={this.props.squareSize} href={this.props.pieceset[cp]} />;
+        return (
+            <image
+                className="kokopu-pieceDraggable kokopu-dragging"
+                x={x}
+                y={y}
+                width={this.props.squareSize}
+                height={this.props.squareSize}
+                href={this.props.pieceset[cp]}
+            />
+        );
     }
 
     private renderDraggedArrow() {
@@ -279,8 +349,14 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
         const { x, y } = this.getSquareCoordinates(this.state.draggedSquare);
         const xFrom = x + this.props.squareSize / 2;
         const yFrom = y + this.props.squareSize / 2;
-        const xTo = Math.min(Math.max(x + this.state.dragPosition!.x + this.state.cursorOffset!.x, this.props.squareSize / 2), 15 * this.props.squareSize / 2);
-        const yTo = Math.min(Math.max(y + this.state.dragPosition!.y + this.state.cursorOffset!.y, this.props.squareSize / 2), 15 * this.props.squareSize / 2);
+        const xTo = Math.min(
+            Math.max(x + this.state.dragPosition!.x + this.state.cursorOffset!.x, this.props.squareSize / 2),
+            15 * this.props.squareSize / 2,
+        );
+        const yTo = Math.min(
+            Math.max(y + this.state.dragPosition!.y + this.state.cursorOffset!.y, this.props.squareSize / 2),
+            15 * this.props.squareSize / 2,
+        );
         if (xFrom === xTo && yFrom === yTo) {
             return undefined;
         }
@@ -288,8 +364,14 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
         const editArrowColor = this.props.editedArrowColor!;
         return (
             <line
-                className="kokopu-annotation kokopu-arrow kokopu-arrowDraggable kokopu-dragging" x1={xFrom} y1={yFrom} x2={xTo} y2={yTo}
-                strokeWidth={strokeWidth} stroke={this.getColorForAnnotation(editArrowColor)} markerEnd={`url(#${this.getArrowTipId(editArrowColor)})`}
+                className="kokopu-annotation kokopu-arrow kokopu-arrowDraggable kokopu-dragging"
+                x1={xFrom}
+                y1={yFrom}
+                x2={xTo}
+                y2={yTo}
+                strokeWidth={strokeWidth}
+                stroke={this.getColorForAnnotation(editArrowColor)}
+                markerEnd={`url(#${this.getArrowTipId(editArrowColor)})`}
             />
         );
     }
@@ -299,14 +381,24 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
             return undefined;
         }
         const { x, y } = this.getSquareCoordinates(this.state.promotionDrawer.origin);
-        const inverted = positionStill.turn() === (this.props.flipped ? 'w' : 'b'); // false==top-to-bottom true==bottom-to-top
+
+        // inverted===false -> top-to-bottom
+        // inverted===true -> bottom-to-top
+        const inverted = positionStill.turn() === (this.props.flipped ? 'w' : 'b');
+
         const y0 = inverted ? y - this.props.squareSize * (this.state.promotionDrawer.buttons.length - 1) : y;
         const buttons = this.state.promotionDrawer.buttons.map((p, i) => {
             const cp = (positionStill.turn() + p) as ColoredPiece;
             return (
                 <image
-                    key={'drawer-piece-' + p} className="kokopu-clickable" x={x} y={y + i * (inverted ? -this.props.squareSize : this.props.squareSize)}
-                    width={this.props.squareSize} height={this.props.squareSize} href={this.props.pieceset[cp]} onClick={() => this.handleDrawerButtonClicked(p)}
+                    key={'drawer-piece-' + p}
+                    className="kokopu-clickable"
+                    x={x}
+                    y={y + i * (inverted ? -this.props.squareSize : this.props.squareSize)}
+                    width={this.props.squareSize}
+                    height={this.props.squareSize}
+                    href={this.props.pieceset[cp]}
+                    onClick={() => this.handleDrawerButtonClicked(p)}
                 />
             );
         });
@@ -314,16 +406,25 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
             <>
                 <rect
                     className="kokopu-handle"
-                    x={0} y={0} width={this.props.squareSize * 8} height={this.props.squareSize * 8}
+                    x={0}
+                    y={0}
+                    width={this.props.squareSize * 8}
+                    height={this.props.squareSize * 8}
                     onClick={() => this.handleDrawerCancelButtonClicked()}
                 />
                 <rect
-                    x={x} y={y0} width={this.props.squareSize} height={this.props.squareSize * this.state.promotionDrawer.buttons.length}
+                    x={x}
+                    y={y0}
+                    width={this.props.squareSize}
+                    height={this.props.squareSize * this.state.promotionDrawer.buttons.length}
                     fill={this.props.colorset.b}
                 />
                 <rect
                     className="kokopu-drawerMask"
-                    x={x} y={y0} width={this.props.squareSize} height={this.props.squareSize * this.state.promotionDrawer.buttons.length}
+                    x={x}
+                    y={y0}
+                    width={this.props.squareSize}
+                    height={this.props.squareSize * this.state.promotionDrawer.buttons.length}
                     fill={this.props.colorset.w}
                 />
                 {buttons}
@@ -333,15 +434,19 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
 
     private renderSquareHandle(positionStill: Position, sq: Square) {
         const { x, y } = this.getSquareCoordinates(sq);
-        const dragEnabledForMovePieces = this.props.interactionMode === 'movePieces' && positionStill.square(sq) !== '-';
+        const dragEnabledForMovePieces = this.props.interactionMode === 'movePieces' &&
+            positionStill.square(sq) !== '-';
         const dragEnabledForEditArrows = this.props.interactionMode === 'editArrows';
-        const dragEnabledForPlayMoves = this.props.interactionMode === 'playMoves' && !this.state.promotionDrawer && positionStill.isLegal() &&
-            positionStill.square(sq).startsWith(positionStill.turn());
+        const dragEnabledForPlayMoves = this.props.interactionMode === 'playMoves' && !this.state.promotionDrawer &&
+            positionStill.isLegal() && positionStill.square(sq).startsWith(positionStill.turn());
         if (dragEnabledForMovePieces || dragEnabledForEditArrows || dragEnabledForPlayMoves) {
             return (
                 <Draggable
                     key={'handle-' + sq}
-                    x={x} y={y} width={this.props.squareSize} height={this.props.squareSize}
+                    x={x}
+                    y={y}
+                    width={this.props.squareSize}
+                    height={this.props.squareSize}
                     isArrowHandle={dragEnabledForEditArrows}
                     onDragStart={(x0, y0) => this.handleDragStart(sq, x0, y0)}
                     onDrag={(dx, dy) => this.handleDrag(sq, dx, dy)}
@@ -353,8 +458,12 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
         else if (this.props.interactionMode === 'clickSquares') {
             return (
                 <rect
-                    key={'handle-' + sq} className="kokopu-handle kokopu-clickable"
-                    x={x} y={y} width={this.props.squareSize} height={this.props.squareSize}
+                    key={'handle-' + sq}
+                    className="kokopu-handle kokopu-clickable"
+                    x={x}
+                    y={y}
+                    width={this.props.squareSize}
+                    height={this.props.squareSize}
                     onClick={() => this.handleSquareClicked(sq)}
                 />
             );
@@ -372,8 +481,12 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
             const { x, y } = this.getSquareCoordinates(sq as Square);
             return (
                 <rect
-                    key={'sqm-' + sq} className="kokopu-annotation"
-                    x={x} y={y} width={this.props.squareSize} height={this.props.squareSize}
+                    key={'sqm-' + sq}
+                    className="kokopu-annotation"
+                    x={x}
+                    y={y}
+                    width={this.props.squareSize}
+                    height={this.props.squareSize}
                     fill={this.getColorForAnnotation(color)}
                 />
             );
@@ -390,7 +503,13 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
             y += this.props.squareSize / 2;
             return (
                 <g key={'txtm-' + sq} className="kokopu-annotation">
-                    <AnnotationSymbolShape x={x} y={y} size={this.props.squareSize} symbol={marker.symbol} color={this.getColorForAnnotation(marker.color)} />
+                    <AnnotationSymbolShape
+                        x={x}
+                        y={y}
+                        size={this.props.squareSize}
+                        symbol={marker.symbol}
+                        color={this.getColorForAnnotation(marker.color)}
+                    />
                 </g>
             );
         });
@@ -427,7 +546,8 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
     }
 
     private renderMoveArrow(motionCursor: number) {
-        if (!this.props.move || motionCursor < 0.1 || !this.props.moveArrowVisible || this.props.move.from() === this.props.move.to()) {
+        if (!this.props.move || motionCursor < 0.1 || !this.props.moveArrowVisible ||
+            this.props.move.from() === this.props.move.to()) {
             return undefined;
         }
         const strokeWidth = this.props.squareSize * STROKE_THICKNESS_FACTOR;
@@ -444,8 +564,12 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
         return (
             <line
                 className="kokopu-annotation kokopu-arrow"
-                x1={xFrom} y1={yFrom} x2={x} y2={y}
-                strokeWidth={strokeWidth} stroke={this.getColorForAnnotation(this.props.moveArrowColor)}
+                x1={xFrom}
+                y1={yFrom}
+                x2={x}
+                y2={y}
+                strokeWidth={strokeWidth}
+                stroke={this.getColorForAnnotation(this.props.moveArrowColor)}
                 markerEnd={`url(#${this.getArrowTipId(this.props.moveArrowColor)})`}
             />
         );
@@ -461,7 +585,16 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
         }
         const x = 8 * this.props.squareSize + Math.round(TURN_FLAG_SPACING_FACTOR * this.props.squareSize);
         const y = turn === (this.props.flipped ? 'b' : 'w') ? 7 * this.props.squareSize : 0;
-        return <image key={'turn-' + turn} x={x} y={y} width={this.props.squareSize} height={this.props.squareSize} href={this.getURLForTurnFlag(turn)} />;
+        return (
+            <image
+                key={'turn-' + turn}
+                x={x}
+                y={y}
+                width={this.props.squareSize}
+                height={this.props.squareSize}
+                href={this.getURLForTurnFlag(turn)}
+            />
+        );
     }
 
     private renderRankCoordinate(fontSize: number, rank: number) {
@@ -480,7 +613,11 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
 
     private handleDragStart(sq: Square, x0: number, y0: number) {
         this.setState({
-            inhibitedSquare: this.props.interactionMode === 'movePieces' || this.props.interactionMode === 'playMoves' ? sq : undefined,
+            inhibitedSquare: (
+                this.props.interactionMode === 'movePieces' || this.props.interactionMode === 'playMoves' ?
+                    sq :
+                    undefined
+            ),
             draggedSquare: sq,
             hoveredSquare: sq,
             cursorOffset: { x: x0, y: y0 },
@@ -532,10 +669,14 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
                 // Promotion move.
                 case 'promotion':
                     this.setState({
-                        inhibitedSquare: sq, // The moving pawn must not be visible while the promotion drawer is opened.
+                        inhibitedSquare: sq, // The moving pawn is not visible while the promotion drawer is opened.
                         promotionDrawer: {
                             origin: targetSq,
-                            buttons: positionStill.variant() === 'antichess' ? [ 'q', 'r', 'b', 'n', 'k' ] : [ 'q', 'r', 'b', 'n' ],
+                            buttons: (
+                                positionStill.variant() === 'antichess' ?
+                                    [ 'q', 'r', 'b', 'n', 'k' ] :
+                                    [ 'q', 'r', 'b', 'n' ]
+                            ),
                             builder: piece => positionStill.notation(info(piece)),
                         },
                     });
@@ -607,8 +748,12 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
      * Return the square at the given location.
      */
     private getSquareAt(x: number, y: number) {
-        const file = this.props.flipped ? 7 - Math.floor(x / this.props.squareSize) : Math.floor(x / this.props.squareSize);
-        const rank = this.props.flipped ? Math.floor(y / this.props.squareSize) : 7 - Math.floor(y / this.props.squareSize);
+        const file = this.props.flipped ?
+            7 - Math.floor(x / this.props.squareSize) :
+            Math.floor(x / this.props.squareSize);
+        const rank = this.props.flipped ?
+            Math.floor(y / this.props.squareSize) :
+            7 - Math.floor(y / this.props.squareSize);
         return file >= 0 && file < 8 && rank >= 0 && rank < 8 ? coordinatesToSquare(file, rank) : undefined;
     }
 
@@ -620,7 +765,8 @@ export class ChessboardImpl extends React.Component<ChessboardImplProps, Chessbo
     }
 
     /**
-     * Return the [CSS color](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value) to use for the given symbolic annotation color.
+     * Return the [CSS color](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value)
+     * to use for the given symbolic annotation color.
      */
     private getColorForAnnotation(color: AnnotationColor) {
         return this.props.colorset[('c' + color) as `c${AnnotationColor}`];

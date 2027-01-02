@@ -92,14 +92,16 @@ export function ErrorBox({ title, message, text, errorIndex, lineNumber }: Error
 
 
 /**
- * Cut the given text around character at position `pos`, keeping `BACKWARD_CHARACTER_COUNT` before it, and `FORWARD_CHARACTER_COUNT` after.
+ * Cut the given text around character at position `pos`, keeping `BACKWARD_CHARACTER_COUNT` before it,
+ * and `FORWARD_CHARACTER_COUNT` after.
  */
 function ellipsisAt(text: string, pos: number, lineNumber?: number) {
 
     // Compute the number of characters to keep before `pos`.
     let cutBeginningAt = pos - BACKWARD_CHARACTER_COUNT;
     let isBeginningEllipsed = true;
-    for (let keptCharacterCount = 0; keptCharacterCount <= BACKWARD_CHARACTER_COUNT + ELLIPSIS_SYMBOL_LENGTH; ++keptCharacterCount) {
+    for (let keptCharacterCount = 0; keptCharacterCount <= BACKWARD_CHARACTER_COUNT + ELLIPSIS_SYMBOL_LENGTH;
+        ++keptCharacterCount) {
         const p = pos - keptCharacterCount - 1;
         if (p < 0 || text.charAt(p) === '\n' || text.charAt(p) === '\r') {
             cutBeginningAt = p + 1;
@@ -111,7 +113,8 @@ function ellipsisAt(text: string, pos: number, lineNumber?: number) {
     // Compute the number of characters to keep after `pos`.
     let cutEndAt = pos + FORWARD_CHARACTER_COUNT;
     let isEndEllipsed = true;
-    for (let keptCharacterCount = 0; keptCharacterCount <= FORWARD_CHARACTER_COUNT + ELLIPSIS_SYMBOL_LENGTH; ++keptCharacterCount) {
+    for (let keptCharacterCount = 0; keptCharacterCount <= FORWARD_CHARACTER_COUNT + ELLIPSIS_SYMBOL_LENGTH;
+        ++keptCharacterCount) {
         const p = pos + keptCharacterCount + 1;
         if (p >= text.length || text.charAt(p) === '\n' || text.charAt(p) === '\r') {
             cutEndAt = p - 1;
@@ -121,7 +124,8 @@ function ellipsisAt(text: string, pos: number, lineNumber?: number) {
     }
 
     // Extract the sub-string around the requested position.
-    let excerpt = (isBeginningEllipsed ? '... ' : '') + text.substring(cutBeginningAt, cutEndAt + 1) + (isEndEllipsed ? ' ...' : '');
+    let excerpt = (isBeginningEllipsed ? '... ' : '') + text.substring(cutBeginningAt, cutEndAt + 1) +
+        (isEndEllipsed ? ' ...' : '');
     excerpt = excerpt.replace(/\s/g, ' ');
     let secondLine = ' '.repeat(pos - cutBeginningAt + (isBeginningEllipsed ? ELLIPSIS_SYMBOL_LENGTH : 0)) + '^';
     if (lineNumber && lineNumber >= 1) {

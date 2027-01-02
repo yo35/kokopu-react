@@ -23,7 +23,7 @@
 
 
 import * as React from 'react';
-import { testApp } from '../common/test_app';
+import { asAny, testApp } from '../common/test_app';
 import { Chessboard } from '../../../dist/lib/index';
 
 const pos1 = '2qb1rk1/3n1p1p/2p3p1/2Pp4/p2P1BQ1/8/P1N2PPP/R5K1 b - - 0 1';
@@ -38,14 +38,76 @@ const am = 'Ba1a3,Gb1b3,Rc1c3,Yd1d3';
 testApp([ /* eslint-disable react/jsx-key */
     <Chessboard position={pos1} move={mv1} squareMarkers={sm} arrowMarkers={am} animated={false} />,
     <Chessboard position={pos2} move={mv2} squareMarkers={sm} arrowMarkers={am} squareSize={60} animated={false} />,
-    <Chessboard position={pos1} move={mv1} squareMarkers={sm} arrowMarkers={am} squareSize={29} coordinateVisible={false} flipped animated={false} />,
-    <Chessboard position={pos1} move={mv1} squareMarkers={sm} arrowMarkers={am} squareSize={47} coordinateVisible flipped colorset="scid" animated={false} />,
-    <Chessboard position={pos2} move={mv2} squareMarkers={sm} arrowMarkers={am} coordinateVisible={false} colorset="marine" pieceset="eyes" animated={false} />,
-    <Chessboard position={pos1} move={mv1} squareMarkers={sm} arrowMarkers={am} coordinateVisible={false} pieceset="fantasy" animated={false} />,
-    <Chessboard position={pos1} move={mv1} squareMarkers={sm} arrowMarkers={am} colorset="emerald" pieceset="skulls" animated={false} />,
-    <Chessboard position={pos2} move={mv2} squareMarkers={sm} arrowMarkers={am} squareSize={91} flipped colorset="gray" pieceset="spatial" animated={false} />,
-    <Chessboard position={pos1} move={mv1} squareMarkers={sm} arrowMarkers={am} squareSize={17} colorset="dusk" animated={false} />,
-    <Chessboard squareSize={/* eslint-disable @typescript-eslint/no-explicit-any */ '24' as any /* eslint-enable @typescript-eslint/no-explicit-any */} />,
+    <Chessboard
+        position={pos1}
+        move={mv1}
+        squareMarkers={sm}
+        arrowMarkers={am}
+        squareSize={29}
+        coordinateVisible={false}
+        flipped
+        animated={false}
+    />,
+    <Chessboard
+        position={pos1}
+        move={mv1}
+        squareMarkers={sm}
+        arrowMarkers={am}
+        squareSize={47}
+        coordinateVisible
+        flipped
+        colorset="scid"
+        animated={false}
+    />,
+    <Chessboard
+        position={pos2}
+        move={mv2}
+        squareMarkers={sm}
+        arrowMarkers={am}
+        coordinateVisible={false}
+        colorset="marine"
+        pieceset="eyes"
+        animated={false}
+    />,
+    <Chessboard
+        position={pos1}
+        move={mv1}
+        squareMarkers={sm}
+        arrowMarkers={am}
+        coordinateVisible={false}
+        pieceset="fantasy"
+        animated={false}
+    />,
+    <Chessboard
+        position={pos1}
+        move={mv1}
+        squareMarkers={sm}
+        arrowMarkers={am}
+        colorset="emerald"
+        pieceset="skulls"
+        animated={false}
+    />,
+    <Chessboard
+        position={pos2}
+        move={mv2}
+        squareMarkers={sm}
+        arrowMarkers={am}
+        squareSize={91}
+        flipped
+        colorset="gray"
+        pieceset="spatial"
+        animated={false}
+    />,
+    <Chessboard
+        position={pos1}
+        move={mv1}
+        squareMarkers={sm}
+        arrowMarkers={am}
+        squareSize={17}
+        colorset="dusk"
+        animated={false}
+    />,
+    <Chessboard squareSize={asAny('24')} />,
     <Chessboard colorset="not-a-colorset" />,
     <Chessboard pieceset="not-a-pieceset" />,
 ]); /* eslint-enable react/jsx-key */

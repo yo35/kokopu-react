@@ -23,12 +23,10 @@
 
 
 import * as React from 'react';
-import { testApp } from '../common/test_app';
+import { asAny, testApp } from '../common/test_app';
 import { Chessboard } from '../../../dist/lib/index';
 
 testApp([ /* eslint-disable react/jsx-key */
-    <Chessboard
-        interactionMode={/* eslint-disable @typescript-eslint/no-explicit-any */ 'whatever' as any /* eslint-enable @typescript-eslint/no-explicit-any */}
-    />,
+    <Chessboard interactionMode={asAny('whatever')} />,
     <Chessboard interactionMode="editArrows" />,
 ]); /* eslint-enable react/jsx-key */

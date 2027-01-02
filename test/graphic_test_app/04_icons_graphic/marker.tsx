@@ -23,7 +23,7 @@
 
 
 import * as React from 'react';
-import { testApp } from '../common/test_app';
+import { asAny, testApp } from '../common/test_app';
 import { SquareMarkerIcon, TextMarkerIcon, ArrowMarkerIcon } from '../../../dist/lib/index';
 
 testApp([ /* eslint-disable react/jsx-key */
@@ -31,29 +31,19 @@ testApp([ /* eslint-disable react/jsx-key */
     <SquareMarkerIcon size={40} />,
     <SquareMarkerIcon size={45} color="green" />,
     <div style={{ color: 'purple' }}><SquareMarkerIcon size={31} /></div>,
-    <SquareMarkerIcon
-        size={/* eslint-disable @typescript-eslint/no-explicit-any */ 'not-a-number' as any /* eslint-enable @typescript-eslint/no-explicit-any */}
-    />,
+    <SquareMarkerIcon size={asAny('not-a-number')} />,
 
     <TextMarkerIcon size={41} symbol="A" />,
     <TextMarkerIcon size={29} symbol="b" color="#0ff" />,
     <div style={{ color: 'red' }}><TextMarkerIcon size={53} symbol="5" /></div>,
     <TextMarkerIcon size={47} symbol="dot" color="#00f" />,
     <div style={{ color: 'pink' }}><TextMarkerIcon size={48} symbol="circle" /></div>,
-    <TextMarkerIcon
-        size={/* eslint-disable @typescript-eslint/no-explicit-any */ 'not-a-number' as any /* eslint-enable @typescript-eslint/no-explicit-any */}
-        symbol="A"
-    />,
-    <TextMarkerIcon
-        size={40}
-        symbol={/* eslint-disable @typescript-eslint/no-explicit-any */ 'not-a-symbol' as any /* eslint-enable @typescript-eslint/no-explicit-any */}
-    />,
+    <TextMarkerIcon size={asAny('not-a-number')} symbol="A" />,
+    <TextMarkerIcon size={40} symbol={asAny('not-a-symbol')} />,
 
     <ArrowMarkerIcon size={40} />,
     <ArrowMarkerIcon size={24} color="#888" />,
     <div style={{ color: '#f70' }}><ArrowMarkerIcon size={48} /></div>,
-    <ArrowMarkerIcon
-        size={/* eslint-disable @typescript-eslint/no-explicit-any */ 'not-a-number' as any /* eslint-enable @typescript-eslint/no-explicit-any */}
-    />,
+    <ArrowMarkerIcon size={asAny('not-a-number')} />,
 
 ]); /* eslint-enable react/jsx-key */

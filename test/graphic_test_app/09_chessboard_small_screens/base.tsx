@@ -23,7 +23,7 @@
 
 
 import * as React from 'react';
-import { testApp } from '../common/test_app';
+import { asAny, testApp } from '../common/test_app';
 import { Chessboard } from '../../../dist/lib/index';
 
 // WARNING: avoid window width < 600 (the selenium-controlled window has some issues in this case).
@@ -39,7 +39,5 @@ const limits = [
 
 testApp([ /* eslint-disable react/jsx-key */
     <Chessboard squareSize={50} smallScreenLimits={limits} />,
-    <Chessboard
-        smallScreenLimits={/* eslint-disable @typescript-eslint/no-explicit-any */ 42 as any /* eslint-enable @typescript-eslint/no-explicit-any */}
-    />,
+    <Chessboard smallScreenLimits={asAny(42)} />,
 ]); /* eslint-enable react/jsx-key */

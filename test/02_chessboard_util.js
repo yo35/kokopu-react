@@ -57,16 +57,19 @@ describe('Chessboard.size()', () => {
         return { width: width, height: height };
     }
 
-    itChessboardSize('With top component', 800, 451, { topComponent: topComponent });
-    itChessboardSize('With bottom component', 760, 493, { bottomComponent: bottomComponent });
-    itChessboardSize('With top & bottom components', 800, 611, { topComponent: topComponent, bottomComponent: bottomComponent });
+    itChessboardSize('With top component', 800, 451, { topComponent });
+    itChessboardSize('With bottom component', 760, 493, { bottomComponent });
+    itChessboardSize('With top & bottom components', 800, 611, { topComponent, bottomComponent });
 
     itInvalidArgument('Attribute not an object', () => Chessboard.size('not-an-object'));
     itInvalidArgument('Square size not an integer', () => Chessboard.size({ squareSize: 'not-an-integer' }));
     itInvalidArgument('Small-screen limits not an array', () => Chessboard.size({ smallScreenLimits: 'not-an-array' }));
     itInvalidArgument('Small-screen limit undefined', () => Chessboard.size({ smallScreenLimits: [ undefined ] }));
     itInvalidArgument('Small-screen limit null', () => Chessboard.size({ smallScreenLimits: [ null ] }));
-    itInvalidArgument('Small-screen limit not-an-object', () => Chessboard.size({ smallScreenLimits: [ 'not-an-object' ] }));
+    itInvalidArgument(
+        'Small-screen limit not-an-object',
+        () => Chessboard.size({ smallScreenLimits: [ 'not-an-object' ] }),
+    );
 });
 
 
@@ -97,8 +100,14 @@ describe('NavigationBoard.size()', () => {
 
     itInvalidArgument('Attribute not an object', () => NavigationBoard.size('not-an-object'));
     itInvalidArgument('Square size not an integer', () => NavigationBoard.size({ squareSize: 'not-an-integer' }));
-    itInvalidArgument('Additional buttons not an array', () => NavigationBoard.size({ additionalButtons: 'not-an-array' }));
-    itInvalidArgument('Additional buttons with invalid items', () => NavigationBoard.size({ additionalButtons: [ 'not-a-button-nor-a-spacer' ] }));
+    itInvalidArgument(
+        'Additional buttons not an array',
+        () => NavigationBoard.size({ additionalButtons: 'not-an-array' }),
+    );
+    itInvalidArgument(
+        'Additional buttons with invalid items',
+        () => NavigationBoard.size({ additionalButtons: [ 'not-a-button-nor-a-spacer' ] }),
+    );
 });
 
 
@@ -120,7 +129,14 @@ function testAdaptSquareSize(expectedSquareSize, width, height, coordinateVisibl
 }
 
 
-function testAdaptSquareSizeWithIncrement(expectedSquareSize, width, height, coordinateVisible, turnVisible, smallScreenLimits) {
+function testAdaptSquareSizeWithIncrement(
+    expectedSquareSize,
+    width,
+    height,
+    coordinateVisible,
+    turnVisible,
+    smallScreenLimits,
+) {
     testAdaptSquareSize(expectedSquareSize, width, height, coordinateVisible, turnVisible, smallScreenLimits);
 
     const actualSizeIncremented = Chessboard.size({
@@ -135,8 +151,15 @@ function testAdaptSquareSizeWithIncrement(expectedSquareSize, width, height, coo
 
 describe('Adapt square-size', () => {
 
-    it('Very small', () => { assert.deepEqual(Chessboard.adaptSquareSize(10, 10, { coordinateVisible: false, turnVisible: false }), Chessboard.minSquareSize()); });
-    it('Very large', () => { assert.deepEqual(Chessboard.adaptSquareSize(9999, 9999), Chessboard.maxSquareSize()); });
+    it('Very small', () => {
+        assert.deepEqual(
+            Chessboard.adaptSquareSize(10, 10, { coordinateVisible: false, turnVisible: false }),
+            Chessboard.minSquareSize(),
+        );
+    });
+    it('Very large', () => {
+        assert.deepEqual(Chessboard.adaptSquareSize(9999, 9999), Chessboard.maxSquareSize());
+    });
 
     it('Size 185x300 with coordinates & turn', () => testAdaptSquareSizeWithIncrement(19, 185, 300, true, true));
     it('Size 185x300 without coordinates', () => testAdaptSquareSizeWithIncrement(20, 185, 300, false, true));
@@ -163,7 +186,9 @@ describe('Adapt square-size', () => {
     itInvalidArgument('Height <undefined>', () => Chessboard.adaptSquareSize(500, undefined));
     itInvalidArgument('Height object', () => Chessboard.adaptSquareSize(500, {}));
     itInvalidArgument('Attribute not-an-object', () => Chessboard.adaptSquareSize(500, 400, 'not-an-object'));
-    itInvalidArgument('Small-screen limits not-an-array', () => Chessboard.adaptSquareSize(500, 400, { smallScreenLimits: 'not-an-array' }));
+    itInvalidArgument('Small-screen limits not-an-array', () => {
+        Chessboard.adaptSquareSize(500, 400, { smallScreenLimits: 'not-an-array' });
+    });
 });
 
 
@@ -182,16 +207,30 @@ describe('Adapt square-size (NavigationBoard)', () => {
     }
 
     itAdaptSquareSize('Size 300x300 (default)', 300, 300, {}, 32);
-    itAdaptSquareSize('Size 136x200 (with play button)', 136, 200, { coordinateVisible: false, turnVisible: false, playButtonVisible: true }, 15);
-    itAdaptSquareSize('Size 136x200 (with minimal buttons)', 136, 200, { coordinateVisible: false, turnVisible: false, flipButtonVisible: false }, 17);
+    itAdaptSquareSize('Size 136x200 (with play button)', 136, 200, {
+        coordinateVisible: false,
+        turnVisible: false,
+        playButtonVisible: true,
+    }, 15);
+    itAdaptSquareSize('Size 136x200 (with minimal buttons)', 136, 200, {
+        coordinateVisible: false,
+        turnVisible: false,
+        flipButtonVisible: false,
+    }, 17);
 
     itInvalidArgument('Width <null>', () => NavigationBoard.adaptSquareSize(null, 400));
     itInvalidArgument('Width not-a-number', () => NavigationBoard.adaptSquareSize('500', 400));
     itInvalidArgument('Height <undefined>', () => NavigationBoard.adaptSquareSize(500, undefined));
     itInvalidArgument('Height object', () => NavigationBoard.adaptSquareSize(500, {}));
     itInvalidArgument('Attribute not-an-object', () => NavigationBoard.adaptSquareSize(500, 400, 'not-an-object'));
-    itInvalidArgument('Additional buttons not an array', () => NavigationBoard.adaptSquareSize(500, 400, { additionalButtons: 'not-an-array' }));
-    itInvalidArgument('Small-screen limits not-an-array', () => NavigationBoard.adaptSquareSize(500, 400, { smallScreenLimits: 'not-an-array' }));
+    itInvalidArgument(
+        'Additional buttons not an array',
+        () => NavigationBoard.adaptSquareSize(500, 400, { additionalButtons: 'not-an-array' }),
+    );
+    itInvalidArgument(
+        'Small-screen limits not-an-array',
+        () => NavigationBoard.adaptSquareSize(500, 400, { smallScreenLimits: 'not-an-array' }),
+    );
 });
 
 

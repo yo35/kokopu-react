@@ -22,7 +22,16 @@
  * -------------------------------------------------------------------------- */
 
 
-const { describeWithBrowser, itCustom, setSandbox, compareSandbox, takeScreenshot, compareScreenshot, itChecksScreenshots, waitForAutoplay } = require('./common/graphic');
+const {
+    describeWithBrowser,
+    itCustom,
+    setSandbox,
+    compareSandbox,
+    takeScreenshot,
+    compareScreenshot,
+    itChecksScreenshots,
+    waitForAutoplay,
+} = require('./common/graphic');
 const { By } = require('selenium-webdriver');
 
 
@@ -79,11 +88,41 @@ describeWithBrowser('Navigation board auto-play - Controlled behavior', browserC
         });
     }
 
-    itCheckClickWaitClick(0, 'after 2 moves not acknowledging node changes', 2, '', 'Node ID changed: 3b');
-    itCheckClickWaitClick(1, 'after 2 moves acknowledging node changes', 2, '', 'Node ID changed: 3b\nNode ID changed: 4w');
-    itCheckClickWaitClick(2, 'after reaching the end', 1, '', 'Node ID changed: 20b');
-    itCheckClickWaitClick(3, 'after 1 move not acknowledging is-playing changes', 1, 'is-playing flag changed: true', 'is-playing flag changed: true');
-    itCheckClickWaitClick(4, 'after 1 move acknowledging is-playing changes', 1, 'is-playing flag changed: true', 'is-playing flag changed: false');
+    itCheckClickWaitClick(
+        0,
+        'after 2 moves not acknowledging node changes',
+        2,
+        '',
+        'Node ID changed: 3b',
+    );
+    itCheckClickWaitClick(
+        1,
+        'after 2 moves acknowledging node changes',
+        2,
+        '',
+        'Node ID changed: 3b\nNode ID changed: 4w',
+    );
+    itCheckClickWaitClick(
+        2,
+        'after reaching the end',
+        1,
+        '',
+        'Node ID changed: 20b',
+    );
+    itCheckClickWaitClick(
+        3,
+        'after 1 move not acknowledging is-playing changes',
+        1,
+        'is-playing flag changed: true',
+        'is-playing flag changed: true',
+    );
+    itCheckClickWaitClick(
+        4,
+        'after 1 move acknowledging is-playing changes',
+        1,
+        'is-playing flag changed: true',
+        'is-playing flag changed: false',
+    );
 
     function itCheckClick(itemIndex, label, expectedSandboxAfterClick) {
         itCustom(browserContext, '14_navigation_board_autoplay/controlled', itemIndex, label, async element => {

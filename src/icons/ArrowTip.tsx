@@ -33,7 +33,8 @@ interface ArrowTipProps {
     id: string,
 
     /**
-     * [CSS color](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value) to use to colorize the shape (for example: `'green'`, `'#ff0000'`...).
+     * [CSS color](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value)
+     * to use to colorize the shape (for example: `'green'`, `'#ff0000'`...).
      */
     color: string,
 }

@@ -37,13 +37,18 @@ interface NavigationBoardWithNodeIdControllerProps {
     sandboxHistory: string[],
 }
 
-function NavigationBoardWithNodeIdController({ initialNodeId, sandboxHistory }: NavigationBoardWithNodeIdControllerProps) {
+function NavigationBoardWithNodeIdController({
+    initialNodeId,
+    sandboxHistory,
+}: NavigationBoardWithNodeIdControllerProps) {
 
     const [ nodeId, setNodeId ] = React.useState(initialNodeId);
 
     return (
         <NavigationBoard
-            game={pgn} playButtonVisible nodeId={nodeId}
+            game={pgn}
+            playButtonVisible
+            nodeId={nodeId}
             onNodeIdChanged={newNodeId => {
                 sandboxHistory.push(`Node ID changed: ${newNodeId}`);
                 setSandbox(sandboxHistory.join('\n'));
@@ -59,7 +64,10 @@ function NavigationBoardWithIsPlayingController() {
 
     return (
         <NavigationBoard
-            game={pgn} playButtonVisible initialNodeId="5b" isPlaying={isPlaying}
+            game={pgn}
+            playButtonVisible
+            initialNodeId="5b"
+            isPlaying={isPlaying}
             onIsPlayingChanged={newIsPlaying => {
                 setSandbox(`is-playing flag changed: ${newIsPlaying}`);
                 setIsPlaying(newIsPlaying);
@@ -70,7 +78,9 @@ function NavigationBoardWithIsPlayingController() {
 
 testApp([ /* eslint-disable react/jsx-key */
     <NavigationBoard
-        game={pgn} playButtonVisible nodeId="3w"
+        game={pgn}
+        playButtonVisible
+        nodeId="3w"
         onNodeIdChanged={nodeId => {
             HISTORY_0.push(`Node ID changed: ${nodeId}`);
             setSandbox(HISTORY_0.join('\n'));
@@ -79,7 +89,10 @@ testApp([ /* eslint-disable react/jsx-key */
     <NavigationBoardWithNodeIdController initialNodeId="3w" sandboxHistory={HISTORY_1} />,
     <NavigationBoardWithNodeIdController initialNodeId="20w" sandboxHistory={HISTORY_2} />,
     <NavigationBoard
-        game={pgn} playButtonVisible initialNodeId="5b" isPlaying={false}
+        game={pgn}
+        playButtonVisible
+        initialNodeId="5b"
+        isPlaying={false}
         onIsPlayingChanged={isPlaying => {
             setSandbox(`is-playing flag changed: ${isPlaying}`);
         }}

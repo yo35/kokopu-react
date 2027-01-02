@@ -85,7 +85,9 @@ function arrowPath(x: number, y: number, direction: 1 | -1) {
     const yB = y0 - direction * (ARROW_SIZE + THICKNESS / Math.sqrt(2) / 2);
     const yC = yB + (xC - xB);
     const yD = y - direction * ARROW_LENGTH;
-    return `M ${x} ${y} L ${xA} ${yA} L ${xB} ${yB} L ${xC} ${yC} V ${yD} H ${xF} V ${yC} L ${xG} ${yB} L ${xH} ${yA} Z`;
+    return (
+        `M ${x} ${y} L ${xA} ${yA} L ${xB} ${yB} L ${xC} ${yC} V ${yD} H ${xF} V ${yC} L ${xG} ${yB} L ${xH} ${yA} Z`
+    );
 }
 
 

@@ -44,7 +44,8 @@ export interface TextMarkerIconProps {
     symbol: AnnotationSymbol,
 
     /**
-     * [CSS color](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value) to use to colorize the icon (for example: `'green'`, `'#ff0000'`...).
+     * [CSS color](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value)
+     * to use to colorize the icon (for example: `'green'`, `'#ff0000'`...).
      */
     color?: string,
 }
@@ -56,7 +57,12 @@ export interface TextMarkerIconProps {
 export function TextMarkerIcon({ size, symbol, color = 'currentcolor' }: TextMarkerIconProps) {
 
     // Sanitize the inputs.
-    size = sanitizeBoundedInteger(size, MIN_SQUARE_SIZE, MAX_SQUARE_SIZE, () => new IllegalArgument('TextMarkerIcon', 'size'));
+    size = sanitizeBoundedInteger(
+        size,
+        MIN_SQUARE_SIZE,
+        MAX_SQUARE_SIZE,
+        () => new IllegalArgument('TextMarkerIcon', 'size'),
+    );
     if (!isAnnotationSymbol(symbol)) {
         throw new IllegalArgument('TextMarkerIcon', 'symbol');
     }

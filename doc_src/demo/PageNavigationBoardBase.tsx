@@ -97,54 +97,119 @@ export default class Page extends React.Component<object, PageState> {
                 <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
                     <FormControlLabel
                         label="Show play/stop button"
-                        control={<Switch checked={this.state.playButtonVisible} onChange={() => this.setState({ playButtonVisible: !this.state.playButtonVisible })} color="primary" />}
+                        control={(
+                            <Switch
+                                checked={this.state.playButtonVisible}
+                                onChange={() => this.setState({ playButtonVisible: !this.state.playButtonVisible })}
+                                color="primary"
+                            />
+                        )}
                     />
                     <FormControlLabel
                         label="Show flip button"
-                        control={<Switch checked={this.state.flipButtonVisible} onChange={() => this.setState({ flipButtonVisible: !this.state.flipButtonVisible })} color="primary" />}
+                        control={(
+                            <Switch
+                                checked={this.state.flipButtonVisible}
+                                onChange={() => this.setState({ flipButtonVisible: !this.state.flipButtonVisible })}
+                                color="primary"
+                            />
+                        )}
                     />
                     <FormControlLabel
                         label="Show coordinates"
-                        control={<Switch checked={this.state.coordinateVisible} onChange={() => this.setState({ coordinateVisible: !this.state.coordinateVisible })} color="primary" />}
+                        control={(
+                            <Switch
+                                checked={this.state.coordinateVisible}
+                                onChange={() => this.setState({ coordinateVisible: !this.state.coordinateVisible })}
+                                color="primary"
+                            />
+                        )}
                     />
                     <FormControlLabel
                         label="Show turn"
-                        control={<Switch checked={this.state.turnVisible} onChange={() => this.setState({ turnVisible: !this.state.turnVisible })} color="primary" />}
+                        control={(
+                            <Switch
+                                checked={this.state.turnVisible}
+                                onChange={() => this.setState({ turnVisible: !this.state.turnVisible })}
+                                color="primary"
+                            />
+                        )}
                     />
                 </Stack>
                 <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
                     <FormControlLabel
                         label="Animation"
-                        control={<Switch checked={this.state.animated} onChange={() => this.setState({ animated: !this.state.animated })} color="primary" />}
+                        control={(
+                            <Switch
+                                checked={this.state.animated}
+                                onChange={() => this.setState({ animated: !this.state.animated })}
+                                color="primary"
+                            />
+                        )}
                     />
                     <FormControlLabel
                         label="Sound"
-                        control={<Switch checked={this.state.sound} onChange={() => this.setState({ sound: !this.state.sound })} color="primary" />}
+                        control={(
+                            <Switch
+                                checked={this.state.sound}
+                                onChange={() => this.setState({ sound: !this.state.sound })}
+                                color="primary"
+                            />
+                        )}
                     />
                 </Stack>
                 <Box>
                     <Typography gutterBottom>Square size</Typography>
                     <Slider
-                        value={this.state.squareSize} onChange={(_, newValue) => this.setState({ squareSize: newValue as number })}
-                        min={Chessboard.minSquareSize()} max={Chessboard.maxSquareSize()} step={1} valueLabelDisplay="on" color="primary"
+                        value={this.state.squareSize}
+                        onChange={(_, newValue) => this.setState({ squareSize: newValue as number })}
+                        min={Chessboard.minSquareSize()}
+                        max={Chessboard.maxSquareSize()}
+                        step={1}
+                        valueLabelDisplay="on"
+                        color="primary"
                     />
                 </Box>
                 <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
                     <FormControl variant="standard">
                         <InputLabel id="colorset-label">Colorset</InputLabel>
-                        <Select labelId="colorset-label" sx={{ width: '8em' }} value={this.state.colorset} onChange={evt => this.setState({ colorset: evt.target.value })}>
-                            {Object.keys(Chessboard.colorsets()).sort().map(colorset => <MenuItem key={colorset} value={colorset}>{colorset}</MenuItem>)}
+                        <Select
+                            labelId="colorset-label"
+                            sx={{ width: '8em' }}
+                            value={this.state.colorset}
+                            onChange={evt => this.setState({ colorset: evt.target.value })}
+                        >
+                            {
+                                Object.keys(Chessboard.colorsets())
+                                    .sort()
+                                    .map(colorset => <MenuItem key={colorset} value={colorset}>{colorset}</MenuItem>)
+                            }
                         </Select>
                     </FormControl>
                     <FormControl variant="standard">
                         <InputLabel id="pieceset-label">Pieceset</InputLabel>
-                        <Select labelId="pieceset-label" sx={{ width: '8em' }} value={this.state.pieceset} onChange={evt => this.setState({ pieceset: evt.target.value })}>
-                            {Object.keys(Chessboard.piecesets()).sort().map(pieceset => <MenuItem key={pieceset} value={pieceset}>{pieceset}</MenuItem>)}
+                        <Select
+                            labelId="pieceset-label"
+                            sx={{ width: '8em' }}
+                            value={this.state.pieceset}
+                            onChange={evt => this.setState({ pieceset: evt.target.value })}
+                        >
+                            {
+                                Object.keys(Chessboard.piecesets())
+                                    .sort()
+                                    .map(pieceset => <MenuItem key={pieceset} value={pieceset}>{pieceset}</MenuItem>)
+                            }
                         </Select>
                     </FormControl>
                     <FormControlLabel
                         label="Show move arrow"
-                        control={<Switch checked={this.state.moveArrowVisible} onChange={() => this.setState({ moveArrowVisible: !this.state.moveArrowVisible })} color="primary" />}
+                        control={(
+                            <Switch
+                                checked={this.state.moveArrowVisible}
+                                onChange={() => this.setState({ moveArrowVisible: !this.state.moveArrowVisible })}
+                                color="primary"
+                            />
+                        )}
                     />
                     {this.renderMoveArrowColorSelector()}
                 </Stack>
@@ -158,7 +223,12 @@ export default class Page extends React.Component<object, PageState> {
         }
         const colorset = Chessboard.colorsets()['original'];
         return (
-            <ToggleButtonGroup value={this.state.moveArrowColor} exclusive size="small" onChange={(_, newColor) => this.handleMoveArrowColorChanged(newColor)}>
+            <ToggleButtonGroup
+                value={this.state.moveArrowColor}
+                exclusive
+                size="small"
+                onChange={(_, newColor) => this.handleMoveArrowColorChanged(newColor)}
+            >
                 <ToggleButton value="b"><ArrowMarkerIcon size={COLOR_ICON_SIZE} color={colorset.cb} /></ToggleButton>
                 <ToggleButton value="g"><ArrowMarkerIcon size={COLOR_ICON_SIZE} color={colorset.cg} /></ToggleButton>
                 <ToggleButton value="r"><ArrowMarkerIcon size={COLOR_ICON_SIZE} color={colorset.cr} /></ToggleButton>
@@ -207,7 +277,11 @@ export default class Page extends React.Component<object, PageState> {
         attributes.push(`playButtonVisible={${this.state.playButtonVisible}}`);
         attributes.push(`flipButtonVisible={${this.state.flipButtonVisible}}`);
         const pgnDeclaration = 'const pgn = `\n' + pgn.trim() + '`;\n\n';
-        return <pre className="kokopu-demoCode">{pgnDeclaration + buildComponentDemoCode('NavigationBoard', attributes)}</pre>;
+        return (
+            <pre className="kokopu-demoCode">
+                {pgnDeclaration + buildComponentDemoCode('NavigationBoard', attributes)}
+            </pre>
+        );
     }
 
     private handleMoveArrowColorChanged(newColor: AnnotationColor | null) {

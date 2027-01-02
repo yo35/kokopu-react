@@ -55,9 +55,12 @@ export function NavigationToolbar({ squareSize, buttons }: NavigationToolbarProp
         }
 
         // Enqueue a spacer if necessary.
-        // Remark: consecutive spacers are collapsed into a single one for rendering, and spacers at the begin and end of the button list are not rendered.
+        // Remark: consecutive spacers are collapsed into a single one for rendering, and spacers at the begin
+        // and end of the button list are not rendered.
         if (atLeastOneButtonEncountered && buttons[i - 1] === 'spacer') {
-            buttonNodes.push(<div key={buttonNodes.length} className="kokopu-navigationSpacer" style={{ width: spacerSize }} />);
+            buttonNodes.push(
+                <div key={buttonNodes.length} className="kokopu-navigationSpacer" style={{ width: spacerSize }} />,
+            );
         }
         atLeastOneButtonEncountered = true;
 
@@ -73,7 +76,11 @@ export function NavigationToolbar({ squareSize, buttons }: NavigationToolbarProp
         );
     }
 
-    return <div className="kokopu-navigationToolbar" style={{ marginTop: computeMarginTop(squareSize) }}>{buttonNodes}</div>;
+    return (
+        <div className="kokopu-navigationToolbar" style={{ marginTop: computeMarginTop(squareSize) }}>
+            {buttonNodes}
+        </div>
+    );
 }
 
 
@@ -87,7 +94,9 @@ interface NavigationButtonImplProps extends NavigationButton {
 /**
  * Button for the navigation toolbar.
  */
-function NavigationButtonImpl({ size, spaceOnLeft, spaceOnRight, iconPath, tooltip, enabled, onClick }: NavigationButtonImplProps) {
+function NavigationButtonImpl(
+    { size, spaceOnLeft, spaceOnRight, iconPath, tooltip, enabled, onClick }: NavigationButtonImplProps,
+) {
     const leftBoundary = spaceOnLeft ? 'A 16 16 0 0 0 16 32' : 'L 1 0 L 1 32 L 16 32';
     const rightBoundary = spaceOnRight ? 'A 16 16 0 0 0 16 0' : 'L 31 32 L 31 0 L 16 0';
     const actuallyEnabled = enabled ?? true;
@@ -106,9 +115,13 @@ function NavigationButtonImpl({ size, spaceOnLeft, spaceOnRight, iconPath, toolt
 
 
 /**
- * Size of the navigation toolbar (taking into account the margin between the toolbar and the chessboard), assuming the given square size.
+ * Size of the navigation toolbar (taking into account the margin between the toolbar and the chessboard),
+ * assuming the given square size.
  */
-export function navigationToolbarSize(squareSize: number, buttons: NavigationBarScheme): { width: number, height: number } {
+export function navigationToolbarSize(
+    squareSize: number,
+    buttons: NavigationBarScheme,
+): { width: number, height: number } {
 
     const buttonSize = computeButtonSize(squareSize);
     const spacerSize = computeSpacerSize(squareSize);
@@ -123,7 +136,8 @@ export function navigationToolbarSize(squareSize: number, buttons: NavigationBar
         }
 
         // Enqueue a spacer if necessary.
-        // Remark: consecutive spacers are collapsed into a single one for rendering, and spacers at the begin and end of the button list are not rendered.
+        // Remark: consecutive spacers are collapsed into a single one for rendering, and spacers at the begin
+        // and end of the button list are not rendered.
         if (atLeastOneButtonEncountered && buttons[i - 1] === 'spacer') {
             width += spacerSize;
         }

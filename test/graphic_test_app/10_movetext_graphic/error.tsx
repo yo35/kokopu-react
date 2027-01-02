@@ -24,7 +24,7 @@
 
 import * as React from 'react';
 import { pgnRead } from 'kokopu';
-import { testApp } from '../common/test_app';
+import { asAny, testApp } from '../common/test_app';
 import { Movetext } from '../../../dist/lib/index';
 
 import pgn from '../common/games.pgn';
@@ -37,6 +37,6 @@ testApp([ /* eslint-disable react/jsx-key */
     <Movetext game={database} gameIndex={99} />,
     <Movetext game={dummyPgn} />,
     <Movetext game={pgnRead(dummyPgn)} gameIndex={1} />,
-    <Movetext game={/* eslint-disable @typescript-eslint/no-explicit-any */ 42 as any /* eslint-enable @typescript-eslint/no-explicit-any */} />,
+    <Movetext game={asAny(42)} />,
     <Movetext game={pgn} gameIndex={-1} />,
 ], 'width-600'); /* eslint-enable react/jsx-key */

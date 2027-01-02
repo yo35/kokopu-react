@@ -25,9 +25,27 @@
 export { i18n } from './i18n';
 export * as exception from './exception';
 
-export { ChessPieceIconType, Colorset, Pieceset, PieceSymbolMapping, AnnotationColor, AnnotationSymbol, SquareMarkerSet, TextMarkerSet, ArrowMarkerSet,
-    isChessPieceIconType, isPieceSymbolMapping, isAnnotationColor, isAnnotationSymbol, flattenSquareMarkers, flattenTextMarkers, flattenArrowMarkers,
-    parseSquareMarkers, parseTextMarkers, parseArrowMarkers } from './types';
+export {
+    ChessPieceIconType,
+    Colorset,
+    Pieceset,
+    PieceSymbolMapping,
+    AnnotationColor,
+    AnnotationSymbol,
+    SquareMarkerSet,
+    TextMarkerSet,
+    ArrowMarkerSet,
+    isChessPieceIconType,
+    isPieceSymbolMapping,
+    isAnnotationColor,
+    isAnnotationSymbol,
+    flattenSquareMarkers,
+    flattenTextMarkers,
+    flattenArrowMarkers,
+    parseSquareMarkers,
+    parseTextMarkers,
+    parseArrowMarkers,
+} from './types';
 
 export { ErrorBox, ErrorBoxProps } from './errorbox/ErrorBox';
 
@@ -42,6 +60,13 @@ export { Chessboard, ChessboardProps } from './chessboard/Chessboard';
 export { formatMove, moveFormatter } from './movetext/moveFormatter';
 export { Movetext, MovetextProps, MoveSelectEventOrigin } from './movetext/Movetext';
 
-export { NavigationButton, NavigationBar, NavigationBarScheme, isNavigationButton, isNavigationBar, isNavigationBarScheme } from './navigationboard/NavigationButton';
+export {
+    NavigationButton,
+    NavigationBar,
+    NavigationBarScheme,
+    isNavigationButton,
+    isNavigationBar,
+    isNavigationBarScheme,
+} from './navigationboard/NavigationButton';
 export { firstNodeId, previousNodeId, nextNodeId, lastNodeId } from './navigationboard/NavigationField';
 export { NavigationBoard, NavigationBoardProps } from './navigationboard/NavigationBoard';

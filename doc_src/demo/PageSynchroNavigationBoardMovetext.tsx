@@ -102,10 +102,11 @@ export default class Page extends React.Component<object, PageState> {
         return (
             <>
                 <Typography>
-                    This example shows how to synchronize a <code>NavigationBoard</code> component with a <code>Movetext</code> component.
-                    Both components are layout next to each other here, but real-world applications may use more complex layouts,
-                    e.g. render them in distant places.
-                    The key point to synchronize the components is to have them controlled by the same <code>nodeId</code> state variable.
+                    This example shows how to synchronize a <code>NavigationBoard</code> component
+                    with a <code>Movetext</code> component. Both components are layout next to each other here,
+                    but real-world applications may use more complex layouts, e.g. render them in distant places.
+                    The key point to synchronize the components is to have them controlled by
+                    the same <code>nodeId</code> state variable.
                 </Typography>
                 <pre className="kokopu-demoCode">{NavigationBoardWithMoveTextSourceCode}</pre>
             </>

@@ -35,7 +35,8 @@ interface MotionProps {
     duration: number,
 
     /**
-     * Factory for the content being animated. The animation cursor is guaranteed to be valued between 0 and 1 inclusive.
+     * Factory for the content being animated. The animation cursor is guaranteed to be valued
+     * between 0 and 1 inclusive.
      */
     children: (cursor: number) => React.ReactNode,
 }
@@ -63,7 +64,9 @@ export class Motion extends React.Component<MotionProps, MotionState> {
         this.cursorStop = 1;
 
         // WARNING: this hack exists only for testing purposes. DO NOT USE IT IN PRODUCTION.
-        const debugCursorStop = window[/* eslint-disable @typescript-eslint/no-explicit-any */ DEBUG_KEY as any /* eslint-enable */];
+        const debugCursorStop = window[
+            /* eslint-disable @typescript-eslint/no-explicit-any */ DEBUG_KEY as any /* eslint-enable */
+        ];
         if (typeof debugCursorStop === 'number' && debugCursorStop >= 0 && debugCursorStop <= 1) {
             this.cursorStop = debugCursorStop;
         }

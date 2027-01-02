@@ -23,12 +23,12 @@
 
 
 import * as React from 'react';
-import { testApp } from '../common/test_app';
+import { asAny, testApp } from '../common/test_app';
 import { NavigationBoard } from '../../../dist/lib/index';
 
 import dummyPgn from '../common/dummy.pgn';
 
 testApp([ /* eslint-disable react/jsx-key */
     <NavigationBoard game={dummyPgn} />,
-    <NavigationBoard game={/* eslint-disable @typescript-eslint/no-explicit-any */ 42 as any /* eslint-enable @typescript-eslint/no-explicit-any */} />,
+    <NavigationBoard game={asAny(42)} />,
 ], 'width-600'); /* eslint-enable react/jsx-key */

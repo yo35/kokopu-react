@@ -27,11 +27,38 @@ import * as React from 'react';
 import { MoveDescriptor, Position, Square, isSquare, isSquareCouple } from 'kokopu';
 
 import { IllegalArgument } from '../exception';
-import { sanitizeString, sanitizeBoolean, sanitizePartialObject, sanitizeInteger, sanitizeBoundedInteger, sanitizeOptional } from '../sanitization';
-import { MIN_SQUARE_SIZE, MAX_SQUARE_SIZE, Colorset, Pieceset, AnnotationColor, AnnotationSymbol, SquareMarkerSet, TextMarkerSet, ArrowMarkerSet,
-    isAnnotationColor, isAnnotationSymbol, parseSquareMarkers, parseTextMarkers, parseArrowMarkers } from '../types';
+import {
+    sanitizeString,
+    sanitizeBoolean,
+    sanitizePartialObject,
+    sanitizeInteger,
+    sanitizeBoundedInteger,
+    sanitizeOptional,
+} from '../sanitization';
+import {
+    MIN_SQUARE_SIZE,
+    MAX_SQUARE_SIZE,
+    Colorset,
+    Pieceset,
+    AnnotationColor,
+    AnnotationSymbol,
+    SquareMarkerSet,
+    TextMarkerSet,
+    ArrowMarkerSet,
+    isAnnotationColor,
+    isAnnotationSymbol,
+    parseSquareMarkers,
+    parseTextMarkers,
+    parseArrowMarkers,
+} from '../types';
 
-import { StaticBoardGraphicProps, DynamicBoardGraphicProps, SmallScreenLimit, DEFAULT_SQUARE_SIZE, defaultDynamicBoardProps } from './BoardProperties';
+import {
+    StaticBoardGraphicProps,
+    DynamicBoardGraphicProps,
+    SmallScreenLimit,
+    DEFAULT_SQUARE_SIZE,
+    defaultDynamicBoardProps,
+} from './BoardProperties';
 import { colorsets } from './colorsets';
 import { piecesets } from './piecesets';
 import { ChessboardImpl, chessboardSize } from './ChessboardImpl';
@@ -41,7 +68,8 @@ import { parsePosition, parseMove } from '../errorbox/parsing';
 export interface ChessboardProps extends DynamicBoardGraphicProps {
 
     /**
-     * Displayed position. Can be a [kokopu.Position](https://kokopu.yo35.org/docs/current/classes/Position.html) object,
+     * Displayed position. Can be a
+     * [kokopu.Position](https://kokopu.yo35.org/docs/current/classes/Position.html) object,
      * a [FEN string](https://en.wikipedia.org/wiki/Forsyth%E2%80%93Edwards_Notation),
      * `'start'` (usual starting position), or `'empty'` (empty board).
      *
@@ -52,19 +80,23 @@ export interface ChessboardProps extends DynamicBoardGraphicProps {
     position: Position | string,
 
     /**
-     * Displayed move (optional), defined either as a [kokopu.MoveDescriptor](https://kokopu.yo35.org/docs/current/classes/MoveDescriptor.html) object
-     * or as a [SAN string](https://en.wikipedia.org/wiki/Algebraic_notation_(chess)) (e.g. `'Nf3'`). Use `'--'` for a null-move.
+     * Displayed move (optional), defined either as a
+     * [kokopu.MoveDescriptor](https://kokopu.yo35.org/docs/current/classes/MoveDescriptor.html) object
+     * or as a [SAN string](https://en.wikipedia.org/wiki/Algebraic_notation_(chess)) (e.g. `'Nf3'`).
+     * Use `'--'` for a null-move.
      * In all cases, the move must be a legal move in position defined in attribute `position`.
      */
     move?: MoveDescriptor | string,
 
     /**
-     * Square markers, defined as a {@link SquareMarkerSet} (e.g. `{ e4: 'g', d5: 'r' }`) or as a comma-separated CSL string (e.g. `'Rd5,Ge4'`).
+     * Square markers, defined as a {@link SquareMarkerSet} (e.g. `{ e4: 'g', d5: 'r' }`)
+     * or as a comma-separated CSL string (e.g. `'Rd5,Ge4'`).
      */
     squareMarkers?: SquareMarkerSet | string,
 
     /**
-     * Text markers, defined as a {@link TextMarkerSet} (e.g. `{ e4: { symbol: 'A', color: 'g' }, d5: { symbol: 'z', color: 'r' }}`)
+     * Text markers, defined as a {@link TextMarkerSet}
+     * (e.g. `{ e4: { symbol: 'A', color: 'g' }, d5: { symbol: 'z', color: 'r' }}`)
      * or as a comma-separated CTL string (e.g. `'Rzd5,GAe4'`).
      */
     textMarkers?: TextMarkerSet | string,
@@ -81,12 +113,16 @@ export interface ChessboardProps extends DynamicBoardGraphicProps {
     flipped: boolean,
 
     /**
-     * Type of action allowed with the mouse on the chessboard. If undefined, then the user cannot interact with the component.
+     * Type of action allowed with the mouse on the chessboard.
+     * If undefined, then the user cannot interact with the component.
      *
-     * - `'movePieces'` allows the user to drag & drop the chess pieces from one square to another (regardless of the chess rules),
+     * - `'movePieces'` allows the user to drag & drop the chess pieces from one square to another
+     *   (regardless of the chess rules),
      * - `'clickSquares'` allows the user to click on squares,
-     * - `'editArrows'` allows the user to draw arrow markers from one square to another (warning: attribute `editedArrowColor` must be set),
-     * - `'playMoves'` allows the user to play legal chess moves (thus no interaction is possible if the displayed position is not legal).
+     * - `'editArrows'` allows the user to draw arrow markers from one square to another
+     *   (warning: attribute `editedArrowColor` must be set),
+     * - `'playMoves'` allows the user to play legal chess moves (thus no interaction is possible
+     *   if the displayed position is not legal).
      */
     interactionMode?: 'movePieces' | 'clickSquares' | 'editArrows' | 'playMoves',
 
@@ -116,20 +152,28 @@ export interface ChessboardProps extends DynamicBoardGraphicProps {
     onMovePlayed?: (move: string) => void,
 
     /**
-     * Optional component, to be rendered above the chessboard, and customized with the same square-size / coordinate-visible / turn-visible
-     * parameter values as actually used for the chessboard (which may be different from what is defined in props because of small-screen limits).
+     * Optional component, to be rendered above the chessboard, and customized with the same
+     * square-size / coordinate-visible / turn-visible parameter values as actually used for the chessboard
+     * (which may be different from what is defined in props because of small-screen limits).
      */
-    topComponent?: (attr: Pick<StaticBoardGraphicProps, 'squareSize' | 'coordinateVisible' | 'turnVisible'>) => React.JSX.Element,
+    topComponent?: (
+        attr: Pick<StaticBoardGraphicProps, 'squareSize' | 'coordinateVisible' | 'turnVisible'>,
+    ) => React.JSX.Element,
 
     /**
-     * Optional component, to be rendered below the chessboard, and customized with the same square-size / coordinate-visible / turn-visible
-     * parameter values as actually used for the chessboard (which may be different from what is defined in props because of small-screen limits).
+     * Optional component, to be rendered below the chessboard, and customized with the same
+     * square-size / coordinate-visible / turn-visible parameter values as actually used for the chessboard
+     * (which may be different from what is defined in props because of small-screen limits).
      */
-    bottomComponent?: (attr: Pick<StaticBoardGraphicProps, 'squareSize' | 'coordinateVisible' | 'turnVisible'>) => React.JSX.Element,
+    bottomComponent?: (
+        attr: Pick<StaticBoardGraphicProps, 'squareSize' | 'coordinateVisible' | 'turnVisible'>,
+    ) => React.JSX.Element,
 }
 
 
-type AuxilliaryComponentSizeFunction = (attr: Pick<StaticBoardGraphicProps, 'squareSize' | 'coordinateVisible' | 'turnVisible'>) => { width: number, height: number };
+type AuxilliaryComponentSizeFunction = (
+    attr: Pick<StaticBoardGraphicProps, 'squareSize' | 'coordinateVisible' | 'turnVisible'>,
+) => { width: number, height: number };
 
 
 /**
@@ -163,7 +207,8 @@ interface ChessboardState {
 
 
 /**
- * SVG image representing a chessboard diagram. Optionally, the user may interact with the board (move pieces, click on squares...).
+ * SVG image representing a chessboard diagram.
+ * Optionally, the user may interact with the board (move pieces, click on squares...).
  * Annotations such as square markers or arrows can also be added to the board.
  */
 export class Chessboard extends React.Component<ChessboardProps, ChessboardState> {
@@ -214,13 +259,36 @@ export class Chessboard extends React.Component<ChessboardProps, ChessboardState
         }
 
         // Validate the markers
-        const sqm = parseMarkers(this.props.squareMarkers, 'squareMarkers', parseSquareMarkers, isSquare, isAnnotationColor);
-        const txtm = parseMarkers(this.props.textMarkers, 'textMarkers', parseTextMarkers, isSquare, isTextMarkerElement);
-        const arm = parseMarkers(this.props.arrowMarkers, 'arrowMarkers', parseArrowMarkers, isSquareCouple, isAnnotationColor);
+        const sqm = parseMarkers(
+            this.props.squareMarkers,
+            'squareMarkers',
+            parseSquareMarkers,
+            isSquare,
+            isAnnotationColor,
+        );
+        const txtm = parseMarkers(
+            this.props.textMarkers,
+            'textMarkers',
+            parseTextMarkers,
+            isSquare,
+            isTextMarkerElement,
+        );
+        const arm = parseMarkers(
+            this.props.arrowMarkers,
+            'arrowMarkers',
+            parseArrowMarkers,
+            isSquareCouple,
+            isAnnotationColor,
+        );
 
         // Validate the appearance attributes.
         const flipped = sanitizeBoolean(this.props.flipped);
-        const squareSize = sanitizeBoundedInteger(this.props.squareSize, MIN_SQUARE_SIZE, MAX_SQUARE_SIZE, () => new IllegalArgument('Chessboard', 'squareSize'));
+        const squareSize = sanitizeBoundedInteger(
+            this.props.squareSize,
+            MIN_SQUARE_SIZE,
+            MAX_SQUARE_SIZE,
+            () => new IllegalArgument('Chessboard', 'squareSize'),
+        );
         const coordinateVisible = sanitizeBoolean(this.props.coordinateVisible);
         const turnVisible = sanitizeBoolean(this.props.turnVisible);
         const moveArrowVisible = sanitizeBoolean(this.props.moveArrowVisible);
@@ -239,10 +307,25 @@ export class Chessboard extends React.Component<ChessboardProps, ChessboardState
         }
 
         // Validate and enforce the small-screen limits.
-        const smallScreenLimits = sanitizeSmallScreenLimits(this.props.smallScreenLimits, () => new IllegalArgument('Chessboard', 'smallScreenLimits'));
-        const actualSquareSize = computeSquareSizeForSmallScreens(squareSize, smallScreenLimits, this.state.windowWidth);
-        const actualCoordinateVisible = computeCoordinateVisibleForSmallScreens(coordinateVisible, smallScreenLimits, this.state.windowWidth);
-        const actualTurnVisible = computeTurnVisibleForSmallScreens(turnVisible, smallScreenLimits, this.state.windowWidth);
+        const smallScreenLimits = sanitizeSmallScreenLimits(
+            this.props.smallScreenLimits,
+            () => new IllegalArgument('Chessboard', 'smallScreenLimits'),
+        );
+        const actualSquareSize = computeSquareSizeForSmallScreens(
+            squareSize,
+            smallScreenLimits,
+            this.state.windowWidth,
+        );
+        const actualCoordinateVisible = computeCoordinateVisibleForSmallScreens(
+            coordinateVisible,
+            smallScreenLimits,
+            this.state.windowWidth,
+        );
+        const actualTurnVisible = computeTurnVisibleForSmallScreens(
+            turnVisible,
+            smallScreenLimits,
+            this.state.windowWidth,
+        );
         const auxilliaryComponentAttr = {
             squareSize: actualSquareSize,
             coordinateVisible: actualCoordinateVisible,
@@ -253,8 +336,9 @@ export class Chessboard extends React.Component<ChessboardProps, ChessboardState
         const interactionMode = this.getInteractionModeAndValidateEditedArrowColor();
         const { onPieceMoved, onSquareClicked, onArrowEdited, onMovePlayed } = this.props;
 
-        // Build a key so that a new `ChessboardImpl` component is instantiated each time the position or the move changes
-        // (mandatory to ensure that the move animation works properly and that the internal state of the component remains consistent).
+        // Build a key so that a new `ChessboardImpl` component is instantiated each time
+        // the position or the move changes (mandatory to ensure that the move animation works properly
+        // and that the internal state of the component remains consistent).
         const key = `${position.variant()}|${position.fen()}|${move ? position.notation(move) : ''}`;
 
         return (
@@ -262,12 +346,27 @@ export class Chessboard extends React.Component<ChessboardProps, ChessboardState
                 {this.props.topComponent ? this.props.topComponent(auxilliaryComponentAttr) : undefined}
                 <ChessboardImpl
                     key={key}
-                    position={position} move={move} squareMarkers={sqm} textMarkers={txtm} arrowMarkers={arm} flipped={flipped}
-                    squareSize={actualSquareSize} coordinateVisible={actualCoordinateVisible} turnVisible={actualTurnVisible}
-                    moveArrowVisible={moveArrowVisible} moveArrowColor={this.props.moveArrowColor} animated={animated} sound={sound}
-                    colorset={colorset} pieceset={pieceset}
-                    interactionMode={interactionMode} editedArrowColor={this.props.editedArrowColor}
-                    onPieceMoved={onPieceMoved} onSquareClicked={onSquareClicked} onArrowEdited={onArrowEdited} onMovePlayed={onMovePlayed}
+                    position={position}
+                    move={move}
+                    squareMarkers={sqm}
+                    textMarkers={txtm}
+                    arrowMarkers={arm}
+                    flipped={flipped}
+                    squareSize={actualSquareSize}
+                    coordinateVisible={actualCoordinateVisible}
+                    turnVisible={actualTurnVisible}
+                    moveArrowVisible={moveArrowVisible}
+                    moveArrowColor={this.props.moveArrowColor}
+                    animated={animated}
+                    sound={sound}
+                    colorset={colorset}
+                    pieceset={pieceset}
+                    interactionMode={interactionMode}
+                    editedArrowColor={this.props.editedArrowColor}
+                    onPieceMoved={onPieceMoved}
+                    onSquareClicked={onSquareClicked}
+                    onArrowEdited={onArrowEdited}
+                    onMovePlayed={onMovePlayed}
                 />
                 {this.props.bottomComponent ? this.props.bottomComponent(auxilliaryComponentAttr) : undefined}
             </>
@@ -276,7 +375,8 @@ export class Chessboard extends React.Component<ChessboardProps, ChessboardState
 
     private getInteractionModeAndValidateEditedArrowColor() {
         const interactionMode = sanitizeOptional(this.props.interactionMode, sanitizeString);
-        if (interactionMode === undefined || interactionMode === 'movePieces' || interactionMode === 'clickSquares' || interactionMode === 'playMoves') {
+        if (interactionMode === undefined || interactionMode === 'movePieces' || interactionMode === 'clickSquares' ||
+            interactionMode === 'playMoves') {
             return interactionMode;
         }
         else if (interactionMode === 'editArrows') {
@@ -294,53 +394,83 @@ export class Chessboard extends React.Component<ChessboardProps, ChessboardState
      * Return the size of the chessboard, assuming it is built with the given attributes.
      */
     static size(attr?: ChessboardSizeAttr): { width: number, height: number } {
-        const { squareSize, coordinateVisible, turnVisible, smallScreenLimits, topComponent, bottomComponent } = sanitizePartialObject(attr,
-            () => new IllegalArgument('Chessboard.size()', 'attr'));
+        const { squareSize, coordinateVisible, turnVisible, smallScreenLimits, topComponent, bottomComponent } =
+            sanitizePartialObject(attr, () => new IllegalArgument('Chessboard.size()', 'attr'));
 
         // Sanitize the arguments.
         let actualSquareSize = squareSize === undefined ?
             DEFAULT_SQUARE_SIZE :
-            sanitizeBoundedInteger(squareSize, MIN_SQUARE_SIZE, MAX_SQUARE_SIZE, () => new IllegalArgument('Chessboard.size()', 'squareSize'));
+            sanitizeBoundedInteger(
+                squareSize,
+                MIN_SQUARE_SIZE,
+                MAX_SQUARE_SIZE,
+                () => new IllegalArgument('Chessboard.size()', 'squareSize'),
+            );
         let actualCoordinateVisible = coordinateVisible === undefined ? true : sanitizeBoolean(coordinateVisible);
         let actualTurnVisible = turnVisible === undefined ? true : sanitizeBoolean(turnVisible);
-        const actualLimits = sanitizeSmallScreenLimits(smallScreenLimits, () => new IllegalArgument('Chessboard.size()', 'smallScreenLimits'));
+        const actualLimits = sanitizeSmallScreenLimits(
+            smallScreenLimits,
+            () => new IllegalArgument('Chessboard.size()', 'smallScreenLimits'),
+        );
 
         // Enforce small-screen limits, if any.
         if (typeof window !== 'undefined') {
             actualSquareSize = computeSquareSizeForSmallScreens(actualSquareSize, actualLimits, window.innerWidth);
-            actualCoordinateVisible = computeCoordinateVisibleForSmallScreens(actualCoordinateVisible, actualLimits, window.innerWidth);
+            actualCoordinateVisible = computeCoordinateVisibleForSmallScreens(
+                actualCoordinateVisible,
+                actualLimits,
+                window.innerWidth,
+            );
             actualTurnVisible = computeTurnVisibleForSmallScreens(actualTurnVisible, actualLimits, window.innerWidth);
         }
 
         // Compute the dimensions.
-        return chessBoardWithAuxilliaryComponentSize(actualSquareSize, actualCoordinateVisible, actualTurnVisible, topComponent, bottomComponent);
+        return chessBoardWithAuxilliaryComponentSize(
+            actualSquareSize,
+            actualCoordinateVisible,
+            actualTurnVisible,
+            topComponent,
+            bottomComponent,
+        );
     }
 
     /**
      * Return the maximum square size that would allow the chessboard to fit in a rectangle of size `width x height`.
      */
     static adaptSquareSize(width: number, height: number, attr?: ChessboardAdaptSquareSizeAttr): number {
-        const { coordinateVisible, turnVisible, smallScreenLimits, topComponent, bottomComponent } = sanitizePartialObject(attr,
-            () => new IllegalArgument('Chessboard.adaptSquareSize()', 'attr'));
+        const { coordinateVisible, turnVisible, smallScreenLimits, topComponent, bottomComponent } =
+            sanitizePartialObject(attr, () => new IllegalArgument('Chessboard.adaptSquareSize()', 'attr'));
 
         // Sanitize the arguments.
         width = sanitizeInteger(width, () => new IllegalArgument('Chessboard.adaptSquareSize()', 'width'));
         height = sanitizeInteger(height, () => new IllegalArgument('Chessboard.adaptSquareSize()', 'height'));
         let actualCoordinateVisible = coordinateVisible === undefined ? true : sanitizeBoolean(coordinateVisible);
         let actualTurnVisible = turnVisible === undefined ? true : sanitizeBoolean(turnVisible);
-        const actualLimits = sanitizeSmallScreenLimits(smallScreenLimits, () => new IllegalArgument('Chessboard.adaptSquareSize()', 'smallScreenLimits'));
+        const actualLimits = sanitizeSmallScreenLimits(
+            smallScreenLimits,
+            () => new IllegalArgument('Chessboard.adaptSquareSize()', 'smallScreenLimits'),
+        );
 
         // Enforce small-screen limits, if any.
         let maxSquareSize = MAX_SQUARE_SIZE;
         if (typeof window !== 'undefined') {
             maxSquareSize = computeSquareSizeForSmallScreens(maxSquareSize, actualLimits, window.innerWidth);
-            actualCoordinateVisible = computeCoordinateVisibleForSmallScreens(actualCoordinateVisible, actualLimits, window.innerWidth);
+            actualCoordinateVisible = computeCoordinateVisibleForSmallScreens(
+                actualCoordinateVisible,
+                actualLimits,
+                window.innerWidth,
+            );
             actualTurnVisible = computeTurnVisibleForSmallScreens(actualTurnVisible, actualLimits, window.innerWidth);
         }
 
         function isAdapted(squareSize: number) {
-            const { width: actualWidth, height: actualHeight } = chessBoardWithAuxilliaryComponentSize(squareSize, actualCoordinateVisible, actualTurnVisible,
-                topComponent, bottomComponent);
+            const { width: actualWidth, height: actualHeight } = chessBoardWithAuxilliaryComponentSize(
+                squareSize,
+                actualCoordinateVisible,
+                actualTurnVisible,
+                topComponent,
+                bottomComponent,
+            );
             return actualWidth <= width && actualHeight <= height;
         }
 
@@ -405,8 +535,13 @@ export class Chessboard extends React.Component<ChessboardProps, ChessboardState
 }
 
 
-function chessBoardWithAuxilliaryComponentSize(squareSize: number, coordinateVisible: boolean, turnVisible: boolean,
-    topComponent: AuxilliaryComponentSizeFunction | undefined, bottomComponent: AuxilliaryComponentSizeFunction | undefined): { width: number, height: number } {
+function chessBoardWithAuxilliaryComponentSize(
+    squareSize: number,
+    coordinateVisible: boolean,
+    turnVisible: boolean,
+    topComponent: AuxilliaryComponentSizeFunction | undefined,
+    bottomComponent: AuxilliaryComponentSizeFunction | undefined,
+): { width: number, height: number } {
 
     let { width, height } = chessboardSize(squareSize, coordinateVisible, turnVisible);
     const auxilliaryComponentAttr = {
@@ -433,25 +568,43 @@ function chessBoardWithAuxilliaryComponentSize(squareSize: number, coordinateVis
 /**
  * Compute the actual square size taking into account the given small-screen limits and window width.
  */
-function computeSquareSizeForSmallScreens(squareSize: number, smallScreenLimits: SmallScreenLimit[], windowWidth: number) {
+function computeSquareSizeForSmallScreens(
+    squareSize: number,
+    smallScreenLimits: SmallScreenLimit[],
+    windowWidth: number,
+) {
     const maximumSquareSize = computeSmallScreenLimits(smallScreenLimits, windowWidth, limit => limit.squareSize);
     return maximumSquareSize === undefined ? squareSize : Math.min(squareSize, maximumSquareSize);
 }
 
 
 /**
- * Compute the actual coordinate visibility attribute taking into account the given small-screen limits and window width.
+ * Compute the actual coordinate visibility attribute taking into account the given small-screen limits
+ * and window width.
  */
-function computeCoordinateVisibleForSmallScreens(coordinateVisible: boolean, smallScreenLimits: SmallScreenLimit[], windowWidth: number) {
-    const maximumCoordinateVisible = computeSmallScreenLimits(smallScreenLimits, windowWidth, limit => limit.coordinateVisible);
+function computeCoordinateVisibleForSmallScreens(
+    coordinateVisible: boolean,
+    smallScreenLimits: SmallScreenLimit[],
+    windowWidth: number,
+) {
+    const maximumCoordinateVisible = computeSmallScreenLimits(
+        smallScreenLimits,
+        windowWidth,
+        limit => limit.coordinateVisible,
+    );
     return maximumCoordinateVisible === undefined ? coordinateVisible : coordinateVisible && maximumCoordinateVisible;
 }
 
 
 /**
- * Compute the actual turn flag visibility attribute taking into account the given small-screen limits and window width.
+ * Compute the actual turn flag visibility attribute taking into account the given small-screen limits
+ * and window width.
  */
-function computeTurnVisibleForSmallScreens(turnVisible: boolean, smallScreenLimits: SmallScreenLimit[], windowWidth: number) {
+function computeTurnVisibleForSmallScreens(
+    turnVisible: boolean,
+    smallScreenLimits: SmallScreenLimit[],
+    windowWidth: number,
+) {
     const maximumTurnVisible = computeSmallScreenLimits(smallScreenLimits, windowWidth, limit => limit.turnVisible);
     return maximumTurnVisible === undefined ? turnVisible : turnVisible && maximumTurnVisible;
 }
@@ -460,7 +613,11 @@ function computeTurnVisibleForSmallScreens(turnVisible: boolean, smallScreenLimi
 /**
  * Compute the limit applicable to the given window width.
  */
-function computeSmallScreenLimits<T>(smallScreenLimits: SmallScreenLimit[], windowWidth: number, getter: (limit: SmallScreenLimit) => T | undefined): T | undefined {
+function computeSmallScreenLimits<T>(
+    smallScreenLimits: SmallScreenLimit[],
+    windowWidth: number,
+    getter: (limit: SmallScreenLimit) => T | undefined,
+): T | undefined {
     let bestWidth = Infinity;
     let bestAttributeValue: T | undefined = undefined;
     for (const limit of smallScreenLimits) {
@@ -484,8 +641,13 @@ function computeSmallScreenLimits<T>(smallScreenLimits: SmallScreenLimit[], wind
 /**
  * Try to interpret the given object as a list of markers.
  */
-function parseMarkers<K extends string, V>(markers: Partial<Record<K, V>> | string | undefined, argumentName: string, parse: (m: string) => Partial<Record<K, V>>,
-    isValidKey: (k: unknown) => k is K, isValidValue: (v: unknown) => v is V): Partial<Record<K, V>> | undefined {
+function parseMarkers<K extends string, V>(
+    markers: Partial<Record<K, V>> | string | undefined,
+    argumentName: string,
+    parse: (m: string) => Partial<Record<K, V>>,
+    isValidKey: (k: unknown) => k is K,
+    isValidValue: (v: unknown) => v is V,
+): Partial<Record<K, V>> | undefined {
 
     if (markers === undefined || markers === null) {
         return undefined;
@@ -512,14 +674,18 @@ function isTextMarkerElement(value: unknown): value is { symbol: AnnotationSymbo
     if (typeof value !== 'object' || value === null) {
         return false;
     }
-    return isAnnotationSymbol((value as Record<string, unknown>).symbol) && isAnnotationColor((value as Record<string, unknown>).color);
+    return isAnnotationSymbol((value as Record<string, unknown>).symbol) &&
+        isAnnotationColor((value as Record<string, unknown>).color);
 }
 
 
 /**
  * Sanitization method for the small-screen limits parameter.
  */
-function sanitizeSmallScreenLimits(smallScreenLimits: SmallScreenLimit[] | undefined, exceptionBuilder: () => IllegalArgument): SmallScreenLimit[] {
+function sanitizeSmallScreenLimits(
+    smallScreenLimits: SmallScreenLimit[] | undefined,
+    exceptionBuilder: () => IllegalArgument,
+): SmallScreenLimit[] {
     if (smallScreenLimits === undefined || smallScreenLimits === null) {
         return [];
     }
@@ -533,7 +699,10 @@ function sanitizeSmallScreenLimits(smallScreenLimits: SmallScreenLimit[] | undef
             }
             return {
                 width: sanitizeInteger(smallScreenLimit.width, exceptionBuilder),
-                squareSize: sanitizeOptional(smallScreenLimit.squareSize, val => sanitizeBoundedInteger(val, MIN_SQUARE_SIZE, MAX_SQUARE_SIZE, exceptionBuilder)),
+                squareSize: sanitizeOptional(
+                    smallScreenLimit.squareSize,
+                    val => sanitizeBoundedInteger(val, MIN_SQUARE_SIZE, MAX_SQUARE_SIZE, exceptionBuilder),
+                ),
                 coordinateVisible: sanitizeOptional(smallScreenLimit.coordinateVisible, sanitizeBoolean),
                 turnVisible: sanitizeOptional(smallScreenLimit.turnVisible, sanitizeBoolean),
             };

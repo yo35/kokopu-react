@@ -22,7 +22,15 @@
  * -------------------------------------------------------------------------- */
 
 
-const { describeWithBrowser, itCustom, setSandbox, compareSandbox, takeScreenshot, compareScreenshot, itChecksScreenshots } = require('./common/graphic');
+const {
+    describeWithBrowser,
+    itCustom,
+    setSandbox,
+    compareSandbox,
+    takeScreenshot,
+    compareScreenshot,
+    itChecksScreenshots,
+} = require('./common/graphic');
 const { By, Key } = require('selenium-webdriver');
 const assert = require('node:assert/strict');
 

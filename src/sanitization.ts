@@ -35,7 +35,10 @@ export function sanitizeBoolean(input: boolean): boolean {
 }
 
 
-export function sanitizePartialObject<T>(input: Partial<T> | undefined, exceptionBuilder: () => IllegalArgument): Partial<T> {
+export function sanitizePartialObject<T>(
+    input: Partial<T> | undefined,
+    exceptionBuilder: () => IllegalArgument,
+): Partial<T> {
     if (input === undefined || input === null) {
         return {};
     }
@@ -56,7 +59,12 @@ export function sanitizeInteger(input: number, exceptionBuilder: () => IllegalAr
 }
 
 
-export function sanitizeBoundedInteger(input: number, min: number, max: number, exceptionBuilder: () => IllegalArgument) {
+export function sanitizeBoundedInteger(
+    input: number,
+    min: number,
+    max: number,
+    exceptionBuilder: () => IllegalArgument,
+) {
     return Math.min(Math.max(sanitizeInteger(input, exceptionBuilder), min), max);
 }
 

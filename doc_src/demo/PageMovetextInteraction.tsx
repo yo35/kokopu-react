@@ -85,7 +85,12 @@ export default class Page extends React.Component<object, PageState> {
                 </Stack>
                 <Box>
                     <Typography gutterBottom>Interaction mode</Typography>
-                    <RadioGroup value={this.state.interactionMode} onChange={evt => this.setState({ interactionMode: evt.target.value as PageState['interactionMode'] })}>
+                    <RadioGroup
+                        value={this.state.interactionMode}
+                        onChange={
+                            evt => this.setState({ interactionMode: evt.target.value as PageState['interactionMode'] })
+                        }
+                    >
                         <FormControlLabel value="none" control={<Radio color="primary" />} label="None" />
                         <FormControlLabel value="selectMove" control={<Radio color="primary" />} label="Select moves" />
                     </RadioGroup>
@@ -128,10 +133,26 @@ export default class Page extends React.Component<object, PageState> {
     }
 
     private renderNavigationBoard() {
-        const button = <Button size="small" onClick={() => this.setState({ withPopup: !this.state.withPopup })}>{this.state.withPopup ? 'Reduce' : 'Open'}</Button>;
+        const button = (
+            <Button size="small" onClick={() => this.setState({ withPopup: !this.state.withPopup })}>
+                {this.state.withPopup ? 'Reduce' : 'Open'}
+            </Button>
+        );
         const { position, move, csl, cal } = this.getCurrentPositionAndAnnotations();
         const content = this.state.withPopup ?
-            <Stack><Chessboard position={position} move={move} squareMarkers={csl} arrowMarkers={cal} animated sound />{button}</Stack> :
+            (
+                <Stack>
+                    <Chessboard
+                        position={position}
+                        move={move}
+                        squareMarkers={csl}
+                        arrowMarkers={cal}
+                        animated
+                        sound
+                    />
+                    {button}
+                </Stack>
+            ) :
             button;
         return <Paper className="kokopu-fixedPopup" elevation={3}>{content}</Paper>;
     }

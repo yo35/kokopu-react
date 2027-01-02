@@ -38,6 +38,15 @@ declare global {
 /* eslint-enable */
 
 
+// Cast the given value to `any`, ignoring the linter errors.
+// WARNING: this is meant only for testing purposes. MUST NOT be used in production code.
+/* eslint-disable @typescript-eslint/no-explicit-any */
+export function asAny<T>(value: T): any {
+    return value as any;
+}
+/* eslint-enable */
+
+
 interface TestItemContainerProps {
     index: number,
     children: React.ReactNode,
@@ -139,12 +148,14 @@ export function IframePortal({ children }: { children: React.ReactNode }) {
         function attach() {
             const iframeDocument = iframe!.contentDocument!;
             // Copy the stylesheets over, otherwise the chessboard rendered in the iframe would be unstyled.
-            document.head.querySelectorAll('style, link[rel="stylesheet"]').forEach(styleNode => iframeDocument.head.appendChild(styleNode.cloneNode(true)));
+            document.head.querySelectorAll('style, link[rel="stylesheet"]')
+                .forEach(styleNode => iframeDocument.head.appendChild(styleNode.cloneNode(true)));
             setIframeBody(iframeDocument.body);
         }
 
-        // Depending on unpredicatable browser behavior, the iframe's `load` event may have already fired by the time this callback runs,
-        // or it may not have fired yet. In the former case, we can attach immediately; in the latter case, we must wait for `load`.
+        // Depending on unpredicatable browser behavior, the iframe's `load` event may have already fired
+        // by the time this callback runs, or it may not have fired yet.
+        // In the former case, we can attach immediately; in the latter case, we must wait for `load`.
         if (iframe.contentDocument && iframe.contentDocument.readyState === 'complete') {
             attach();
         }

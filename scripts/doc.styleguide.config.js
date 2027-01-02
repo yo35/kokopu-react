@@ -81,7 +81,9 @@ demoPages.forEach(demoPage => {
 });
 
 // Generate the changelog page.
-const changelog = fs.readFileSync(path.resolve(__dirname, '../CHANGELOG.md'), { encoding: 'utf8' }).split('\n').slice(2);
+const changelog = fs.readFileSync(path.resolve(__dirname, '../CHANGELOG.md'), { encoding: 'utf8' })
+    .split('\n')
+    .slice(2);
 changelog.unshift('<div id="changelog">');
 changelog.push('</div>');
 fs.writeFileSync(path.resolve(__dirname, `${tmpDir}/changelog.md`), changelog.join('\n'));
@@ -101,8 +103,12 @@ const componentsTocFilename = generateTableOfContents(componentSectionTitle, com
 const demoTocFilename = generateTableOfContents(demoSectionTitle, demoPages.map(demoPage => demoPage.title));
 
 // Define the symbols available for example blocks in documentation.
-const componentContext = Object.fromEntries(components.map(componentName => [ path.basename(componentName), path.resolve(__dirname, `${srcDir}/${componentName}`) ]));
-const demoContext = Object.fromEntries(demoPages.map(demoPage => [ 'Page' + demoPage.id, path.resolve(__dirname, `${docSrcDir}/demo/Page${demoPage.id}`) ]));
+const componentContext = Object.fromEntries(components.map(componentName => {
+    return [ path.basename(componentName), path.resolve(__dirname, `${srcDir}/${componentName}`) ];
+}));
+const demoContext = Object.fromEntries(demoPages.map(demoPage => {
+    return [ 'Page' + demoPage.id, path.resolve(__dirname, `${docSrcDir}/demo/Page${demoPage.id}`) ];
+}));
 
 
 // Styleguidist config.
@@ -150,12 +156,16 @@ module.exports = {
             extensions: [ '*.js', '*.ts', '*.tsx' ],
         },
     },
-    propsParser: (filePath, source, resolver, handlers) => reactDocgenTypescript.parse(filePath, source, resolver, handlers),
+    propsParser: (filePath, source, resolver, handlers) => {
+        return reactDocgenTypescript.parse(filePath, source, resolver, handlers);
+    },
     usageMode: 'expand',
     exampleMode: 'expand',
     context: Object.assign({}, componentContext, demoContext),
     getComponentPathLine: componentPath => `import { ${path.basename(componentPath, '.tsx')} } from 'kokopu-react';`,
-    getExampleFilename: componentPath => path.resolve(__dirname, `${docSrcDir}/examples/${path.basename(componentPath, '.tsx')}.md`),
+    getExampleFilename: componentPath => {
+        return path.resolve(__dirname, `${docSrcDir}/examples/${path.basename(componentPath, '.tsx')}.md`);
+    },
     pagePerSection: true,
     sections: [
         {

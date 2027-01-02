@@ -22,7 +22,15 @@
  * -------------------------------------------------------------------------- */
 
 
-const { describeWithBrowser, itCustom, setSandbox, compareSandbox, takeScreenshot, compareScreenshot, itChecksScreenshots } = require('./common/graphic');
+const {
+    describeWithBrowser,
+    itCustom,
+    setSandbox,
+    compareSandbox,
+    takeScreenshot,
+    compareScreenshot,
+    itChecksScreenshots,
+} = require('./common/graphic');
 
 
 describeWithBrowser('Chessboard interaction', browserContext => {
@@ -57,7 +65,11 @@ describeWithBrowser('Chessboard interaction', browserContext => {
         itCustom(browserContext, '07_chessboard_interaction/move_pieces', itemIndex, label, async element => {
             const actions = browserContext.driver.actions({ async: true });
             const area = await element.getRect();
-            await actions.move({ x: area.x + xFrom, y: area.y + yFrom }).press().move({ x: area.x + xTo, y: area.y + yTo }).perform();
+            await actions
+                .move({ x: area.x + xFrom, y: area.y + yFrom })
+                .press()
+                .move({ x: area.x + xTo, y: area.y + yTo })
+                .perform();
             await takeScreenshot(browserContext, label, element);
             await actions.release().perform();
             await compareScreenshot(browserContext, label);
@@ -79,7 +91,11 @@ describeWithBrowser('Chessboard interaction', browserContext => {
             await setSandbox(browserContext, label); // can be any value as long as it is unique among other test-cases
             const actions = browserContext.driver.actions({ async: true });
             const area = await element.getRect();
-            await actions.move({ x: area.x + xFrom, y: area.y + yFrom }).press().move({ x: area.x + xTo, y: area.y + yTo }).perform();
+            await actions
+                .move({ x: area.x + xFrom, y: area.y + yFrom })
+                .press()
+                .move({ x: area.x + xTo, y: area.y + yTo })
+                .perform();
             await takeScreenshot(browserContext, label, element);
             await actions.release().perform();
             await compareScreenshot(browserContext, label);
@@ -95,7 +111,11 @@ describeWithBrowser('Chessboard interaction', browserContext => {
         itCustom(browserContext, '07_chessboard_interaction/edit_arrows', itemIndex, label, async element => {
             const actions = browserContext.driver.actions({ async: true });
             const area = await element.getRect();
-            await actions.move({ x: area.x + xFrom, y: area.y + yFrom }).press().move({ x: area.x + xTo, y: area.y + yTo }).perform();
+            await actions
+                .move({ x: area.x + xFrom, y: area.y + yFrom })
+                .press()
+                .move({ x: area.x + xTo, y: area.y + yTo })
+                .perform();
             await takeScreenshot(browserContext, label, element);
             await actions.release().perform();
             await compareScreenshot(browserContext, label);
@@ -114,7 +134,11 @@ describeWithBrowser('Chessboard interaction', browserContext => {
             await setSandbox(browserContext, label); // can be any value as long as it is unique among other test-cases
             const actions = browserContext.driver.actions({ async: true });
             const area = await element.getRect();
-            await actions.move({ x: area.x + xFrom, y: area.y + yFrom }).press().move({ x: area.x + xTo, y: area.y + yTo }).perform();
+            await actions
+                .move({ x: area.x + xFrom, y: area.y + yFrom })
+                .press()
+                .move({ x: area.x + xTo, y: area.y + yTo })
+                .perform();
             await takeScreenshot(browserContext, label, element);
             await actions.release().perform();
             await compareScreenshot(browserContext, label);

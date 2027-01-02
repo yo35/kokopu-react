@@ -53,7 +53,8 @@ interface DraggableProps {
     isArrowHandle: boolean,
 
     /**
-     * Callback invoked when the drag starts. `x0` and `y0` correspond to the coordinates (relative to the hande) at which the drag has been initiated.
+     * Callback invoked when the drag starts. `x0` and `y0` correspond to the coordinates (relative to the hande)
+     * at which the drag has been initiated.
      */
     onDragStart?: (x0: number, y0: number) => void,
 
@@ -136,8 +137,20 @@ export class Draggable extends React.Component<DraggableProps> {
     }
 
     render() {
-        const classNames = [ 'kokopu-handle', this.props.isArrowHandle ? 'kokopu-arrowDraggable' : 'kokopu-pieceDraggable' ];
-        return <rect ref={this.innerRef} className={classNames.join(' ')} x={this.props.x} y={this.props.y} width={this.props.width} height={this.props.height} />;
+        const classNames = [
+            'kokopu-handle',
+            this.props.isArrowHandle ? 'kokopu-arrowDraggable' : 'kokopu-pieceDraggable',
+        ];
+        return (
+            <rect
+                ref={this.innerRef}
+                className={classNames.join(' ')}
+                x={this.props.x}
+                y={this.props.y}
+                width={this.props.width}
+                height={this.props.height}
+            />
+        );
     }
 
     private handleTouchStart(evt: TouchEvent) {

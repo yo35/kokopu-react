@@ -107,11 +107,23 @@ export default class Page extends React.Component<object, PageState> {
                     </ButtonGroup>
                     <FormControlLabel
                         label="Show headers"
-                        control={<Switch checked={this.state.headerVisible} onChange={() => this.setState({ headerVisible: !this.state.headerVisible })} color="primary" />}
+                        control={(
+                            <Switch
+                                checked={this.state.headerVisible}
+                                onChange={() => this.setState({ headerVisible: !this.state.headerVisible })}
+                                color="primary"
+                            />
+                        )}
                     />
                     <FormControlLabel
                         label="Show diagrams"
-                        control={<Switch checked={this.state.diagramVisible} onChange={() => this.setState({ diagramVisible: !this.state.diagramVisible })} color="primary" />}
+                        control={(
+                            <Switch
+                                checked={this.state.diagramVisible}
+                                onChange={() => this.setState({ diagramVisible: !this.state.diagramVisible })}
+                                color="primary"
+                            />
+                        )}
                     />
                 </Stack>
                 <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
@@ -119,7 +131,9 @@ export default class Page extends React.Component<object, PageState> {
                         <InputLabel id="piecesymbols-label">Piece symbols</InputLabel>
                         <Select
                             labelId="piecesymbols-label" sx={{ width: '8em' }} value={this.state.pieceSymbols}
-                            onChange={evt => this.setState({ pieceSymbols: evt.target.value as PageState['pieceSymbols'] })}
+                            onChange={
+                                evt => this.setState({ pieceSymbols: evt.target.value as PageState['pieceSymbols'] })
+                            }
                         >
                             <MenuItem value="native">Native</MenuItem>
                             <MenuItem value="figurines">Figurines</MenuItem>
@@ -131,36 +145,77 @@ export default class Page extends React.Component<object, PageState> {
                 <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
                     <FormControlLabel
                         label="Flip diagram(s)"
-                        control={<Switch checked={opts.flipped} onChange={() => this.setDiagramOption({ flipped: !opts.flipped })} color="primary" />}
+                        control={(
+                            <Switch
+                                checked={opts.flipped}
+                                onChange={() => this.setDiagramOption({ flipped: !opts.flipped })}
+                                color="primary"
+                            />
+                        )}
                     />
                     <FormControlLabel
                         label="Show coordinates in diagram(s)"
-                        control={<Switch checked={opts.coordinateVisible} onChange={() => this.setDiagramOption({ coordinateVisible: !opts.coordinateVisible })} color="primary" />}
+                        control={(
+                            <Switch
+                                checked={opts.coordinateVisible}
+                                onChange={() => this.setDiagramOption({ coordinateVisible: !opts.coordinateVisible })}
+                                color="primary"
+                            />
+                        )}
                     />
                     <FormControlLabel
                         label="Show turn in diagram(s)"
-                        control={<Switch checked={opts.turnVisible} onChange={() => this.setDiagramOption({ turnVisible: !opts.turnVisible })} color="primary" />}
+                        control={(
+                            <Switch
+                                checked={opts.turnVisible}
+                                onChange={() => this.setDiagramOption({ turnVisible: !opts.turnVisible })}
+                                color="primary"
+                            />
+                        )}
                     />
                 </Stack>
                 <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
                     <FormControl variant="standard">
                         <InputLabel id="colorset-label">Colorset</InputLabel>
-                        <Select labelId="colorset-label" sx={{ width: '8em' }} value={opts.colorset} onChange={evt => this.setDiagramOption({ colorset: evt.target.value })}>
-                            {Object.keys(Chessboard.colorsets()).sort().map(colorset => <MenuItem key={colorset} value={colorset}>{colorset}</MenuItem>)}
+                        <Select
+                            labelId="colorset-label"
+                            sx={{ width: '8em' }}
+                            value={opts.colorset}
+                            onChange={evt => this.setDiagramOption({ colorset: evt.target.value })}
+                        >
+                            {
+                                Object.keys(Chessboard.colorsets())
+                                    .sort()
+                                    .map(colorset => <MenuItem key={colorset} value={colorset}>{colorset}</MenuItem>)
+                            }
                         </Select>
                     </FormControl>
                     <FormControl variant="standard">
                         <InputLabel id="pieceset-label">Pieceset</InputLabel>
-                        <Select labelId="pieceset-label" sx={{ width: '8em' }} value={opts.pieceset} onChange={evt => this.setDiagramOption({ pieceset: evt.target.value })}>
-                            {Object.keys(Chessboard.piecesets()).sort().map(pieceset => <MenuItem key={pieceset} value={pieceset}>{pieceset}</MenuItem>)}
+                        <Select
+                            labelId="pieceset-label"
+                            sx={{ width: '8em' }}
+                            value={opts.pieceset}
+                            onChange={evt => this.setDiagramOption({ pieceset: evt.target.value })}
+                        >
+                            {
+                                Object.keys(Chessboard.piecesets())
+                                    .sort()
+                                    .map(pieceset => <MenuItem key={pieceset} value={pieceset}>{pieceset}</MenuItem>)
+                            }
                         </Select>
                     </FormControl>
                 </Stack>
                 <Box>
                     <Typography gutterBottom>Diagram square size</Typography>
                     <Slider
-                        value={opts.squareSize} onChange={(_, newValue) => this.setDiagramOption({ squareSize: newValue as number })}
-                        min={Chessboard.minSquareSize()} max={Chessboard.maxSquareSize()} step={1} valueLabelDisplay="on" color="primary"
+                        value={opts.squareSize}
+                        onChange={(_, newValue) => this.setDiagramOption({ squareSize: newValue as number })}
+                        min={Chessboard.minSquareSize()}
+                        max={Chessboard.maxSquareSize()}
+                        step={1}
+                        valueLabelDisplay="on"
+                        color="primary"
                     />
                 </Box>
             </>
@@ -171,15 +226,15 @@ export default class Page extends React.Component<object, PageState> {
         if (this.state.pieceSymbols !== 'custom') {
             return undefined;
         }
-        const symbols = this.state.customSymbols;
+        const { K, Q, R, B, N, P } = this.state.customSymbols;
         return (
             <>
-                <TextField variant="standard" sx={{ width: '3em' }} label="King" value={symbols.K} onChange={evt => this.handleCustomSymbolChanged('K', evt.target.value)} />
-                <TextField variant="standard" sx={{ width: '3em' }} label="Queen" value={symbols.Q} onChange={evt => this.handleCustomSymbolChanged('Q', evt.target.value)} />
-                <TextField variant="standard" sx={{ width: '3em' }} label="Rook" value={symbols.R} onChange={evt => this.handleCustomSymbolChanged('R', evt.target.value)} />
-                <TextField variant="standard" sx={{ width: '3em' }} label="Bishop" value={symbols.B} onChange={evt => this.handleCustomSymbolChanged('B', evt.target.value)} />
-                <TextField variant="standard" sx={{ width: '3em' }} label="Knight" value={symbols.N} onChange={evt => this.handleCustomSymbolChanged('N', evt.target.value)} />
-                <TextField variant="standard" sx={{ width: '3em' }} label="Pawn" value={symbols.P} onChange={evt => this.handleCustomSymbolChanged('P', evt.target.value)} />
+                <CustomSymbolField label="King" value={K} onChange={v => this.handleCustomSymbolChanged('K', v)} />
+                <CustomSymbolField label="Queen" value={Q} onChange={v => this.handleCustomSymbolChanged('Q', v)} />
+                <CustomSymbolField label="Rook" value={R} onChange={v => this.handleCustomSymbolChanged('R', v)} />
+                <CustomSymbolField label="Bishop" value={B} onChange={v => this.handleCustomSymbolChanged('B', v)} />
+                <CustomSymbolField label="Knight" value={N} onChange={v => this.handleCustomSymbolChanged('N', v)} />
+                <CustomSymbolField label="Pawn" value={P} onChange={v => this.handleCustomSymbolChanged('P', v)} />
             </>
         );
     }
@@ -191,7 +246,9 @@ export default class Page extends React.Component<object, PageState> {
                     game={this.state.pgn}
                     headerVisible={this.state.headerVisible}
                     diagramVisible={this.state.diagramVisible}
-                    pieceSymbols={this.state.pieceSymbols === 'custom' ? this.state.customSymbols : this.state.pieceSymbols}
+                    pieceSymbols={
+                        this.state.pieceSymbols === 'custom' ? this.state.customSymbols : this.state.pieceSymbols
+                    }
                     diagramOptions={this.state.diagramOptions}
                 />
             </Box>
@@ -223,8 +280,8 @@ export default class Page extends React.Component<object, PageState> {
 
     private getPieceSymbolsAsText() {
         if (this.state.pieceSymbols === 'custom') {
-            const symbols = this.state.customSymbols;
-            return `{{ K:'${symbols.K}', Q:'${symbols.Q}', R:'${symbols.R}', B:'${symbols.B}', N:'${symbols.N}', P:'${symbols.P}' }}`;
+            const { K, Q, R, B, N, P } = this.state.customSymbols;
+            return `{{ K:'${K}', Q:'${Q}', R:'${R}', B:'${B}', N:'${N}', P:'${P}' }}`;
         }
         else {
             return `"${this.state.pieceSymbols}"`;
@@ -244,4 +301,24 @@ export default class Page extends React.Component<object, PageState> {
         return attributes.join(', ');
     }
 
+}
+
+
+interface CustomSymbolFieldProps {
+    label: string,
+    value: string,
+    onChange: (value: string) => void,
+}
+
+
+function CustomSymbolField({ label, value, onChange }: CustomSymbolFieldProps) {
+    return (
+        <TextField
+            variant="standard"
+            sx={{ width: '3em' }}
+            label={label}
+            value={value}
+            onChange={evt => onChange(evt.target.value)}
+        />
+    );
 }

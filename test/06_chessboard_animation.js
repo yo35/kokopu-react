@@ -22,8 +22,15 @@
  * -------------------------------------------------------------------------- */
 
 
-const { describeWithBrowser, itChecksScreenshots, itCustom, takeScreenshot, compareScreenshot, waitForAnimation,
-    compareGlobalVar } = require('./common/graphic');
+const {
+    describeWithBrowser,
+    itChecksScreenshots,
+    itCustom,
+    takeScreenshot,
+    compareScreenshot,
+    waitForAnimation,
+    compareGlobalVar,
+} = require('./common/graphic');
 const { By } = require('selenium-webdriver');
 
 
@@ -69,8 +76,13 @@ describeWithBrowser('Chessboard animation', browserContext => {
         await compareGlobalVar(browserContext, '__kokopu_debug_sound', withMove ? 'sound-done' : '');
         await compareScreenshot(browserContext, withMove ? 'with move' : 'without move');
     }
-    itCustom(browserContext, '06_chessboard_animation/sound', 0, 'without move', async element => await runSoundTestScenario(element, false));
-    itCustom(browserContext, '06_chessboard_animation/sound', 1, 'with move', async element => await runSoundTestScenario(element, true));
+
+    itCustom(browserContext, '06_chessboard_animation/sound', 0, 'without move', async element => {
+        await runSoundTestScenario(element, false);
+    });
+    itCustom(browserContext, '06_chessboard_animation/sound', 1, 'with move', async element => {
+        await runSoundTestScenario(element, true);
+    });
 
     itCustom(browserContext, '06_chessboard_animation/on_redraw', 0, 'default', async element => {
 

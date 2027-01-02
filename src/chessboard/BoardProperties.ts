@@ -44,7 +44,8 @@ export interface SmallScreenLimit {
 export interface StaticBoardGraphicProps {
 
     /**
-     * Size of the squares (in pixels). Must be an integer between `Chessboard.minSquareSize()` and `Chessboard.maxSquareSize()`.
+     * Size of the squares (in pixels). Must be an integer between `Chessboard.minSquareSize()` and
+     * `Chessboard.maxSquareSize()`.
      */
     squareSize: number,
 

@@ -34,7 +34,8 @@ const outputDir = rootDir + '/build/graphic_output';
 const coverageDir = rootDir + '/build/.nyc_output';
 
 const UNREACHABLE_TEST_CLIENT_MESSAGE =
-    'Cannot reach the Dockerized Selenium webbrowser used for graphic tests (probably because the test environment is not running).\n' +
+    'Cannot reach the Dockerized Selenium webbrowser used for graphic tests ' +
+    '(probably because the test environment is not running).\n' +
     '\n' +
     'Use command `npm run test_env:start` to start the test environment.\n' +
     'Do not forget to run `npm run test_env:stop` when finished.\n';
@@ -80,7 +81,11 @@ async function openBrowser(browserContext) {
     const capabilities = Capabilities.firefox();
     const driver = new Builder().usingServer('http://localhost:4444').withCapabilities(capabilities).build();
     await driver.get('file:///app/build/test_graphic/heartbeat.txt').catch(reason => {
-        return Promise.reject(reason.message.includes('ECONNREFUSED') ? new Error(UNREACHABLE_TEST_CLIENT_MESSAGE) : reason);
+        return Promise.reject(
+            reason.message.includes('ECONNREFUSED') ?
+                new Error(UNREACHABLE_TEST_CLIENT_MESSAGE) :
+                reason,
+        );
     });
 
     // Initialize the browser context
@@ -239,7 +244,9 @@ exports.compareGlobalVar = async function (browserContext, variableName, expecte
 exports.setWindowWidth = async function (browserContext, width) {
     const { height } = await await browserContext.driver.manage().window().getRect();
     await browserContext.driver.manage().window().setRect({ width: width, height: height });
-    await waitForDelay(WINDOW_WIDTH_CHANGE_DELAY); // Empirical delay: without it, selenium may not take the width change into account.
+
+    // Empirical delay: without it, selenium may not take the width change into account.
+    await waitForDelay(WINDOW_WIDTH_CHANGE_DELAY);
 };
 
 
@@ -256,7 +263,8 @@ const itCustom = exports.itCustom = function (browserContext, testCaseName, item
 
 
 /**
- * Open the page corresponding to the given test-case, take a screenshot for each item, and compare them to the reference.
+ * Open the page corresponding to the given test-case, take a screenshot for each item,
+ * and compare them to the reference.
  */
 exports.itChecksScreenshots = function (browserContext, testCaseName, itemNames) {
     for (let i = 0; i < itemNames.length; ++i) {
