@@ -25,10 +25,10 @@
         "scripts/test-headless.webpack.config.js",
         "src",
         "test",
-        ".eslintrc.yml",
         ".nycrc.yml",
         "CHANGELOG.md",
         "CREDITS.md",
+        "eslint.config.mjs",
         "LICENSE",
         "README.md",
         "tsconfig.json"
